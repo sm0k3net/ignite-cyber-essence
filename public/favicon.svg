@@ -1,0 +1,29 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hexagonal shield base -->
+  <path d="M32 4L56 16V40C56 48 46 58 32 62C18 58 8 48 8 40V16L32 4Z" fill="url(#faviconGradient)" stroke="#0d7377" stroke-width="2"/>
+  
+  <!-- Inner circuit pattern - eye/radar -->
+  <circle cx="32" cy="32" r="12" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+  
+  <!-- Scanning lines -->
+  <path d="M32 20V32L42 38" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Pulse rings -->
+  <circle cx="32" cy="32" r="8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Connection nodes -->
+  <circle cx="32" cy="20" r="2.5" fill="#ffffff"/>
+  <circle cx="42" cy="38" r="2.5" fill="#ffffff"/>
+  <circle cx="22" cy="38" r="2.5" fill="#ffffff"/>
+  
+  <!-- Additional circuit lines -->
+  <path d="M32 20L22 38" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+  <path d="M22 38H42" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+  
+  <defs>
+    <linearGradient id="faviconGradient" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d7377"/>
+      <stop offset="1" stop-color="#14919b"/>
+    </linearGradient>
+  </defs>
+</svg>
