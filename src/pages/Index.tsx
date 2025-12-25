@@ -6,6 +6,7 @@ import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import StatsSection from "@/components/StatsSection";
 import CTASection from "@/components/CTASection";
+import ClientsSection from "@/components/ClientsSection";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const services = [
@@ -241,6 +242,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Clients */}
+      <ClientsSection />
 
       {/* CTA */}
       <CTASection />
