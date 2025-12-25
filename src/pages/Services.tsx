@@ -1,8 +1,11 @@
 import { Target, Shield, FileSearch, Scan, Users2, Server, Cloud, Network, Smartphone, Code, Database, Globe } from "lucide-react";
 import Layout from "@/components/Layout";
 import ServiceCard from "@/components/ServiceCard";
-import SectionHeading from "@/components/SectionHeading";
+import HeroSection from "@/components/HeroSection";
 import CTASection from "@/components/CTASection";
+import ScrollReveal from "@/components/ScrollReveal";
+import SecurityServicesInfographic from "@/components/infographics/SecurityServicesInfographic";
+import servicesBg from "@/assets/services-bg.jpg";
 
 const services = [
   {
@@ -81,23 +84,28 @@ const services = [
 const Services = () => {
   return (
     <Layout>
-      {/* Hero */}
-      <section className="pt-32 pb-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            badge="Услуги"
-            title="Полный спектр услуг кибербезопасности"
-            description="Мы предоставляем комплексные решения для защиты вашего бизнеса от современных киберугроз. От тестирования на проникновение до аудита соответствия стандартам."
-          />
-        </div>
-      </section>
+      {/* Hero with Background */}
+      <HeroSection
+        badge="Услуги"
+        title="Полный спектр услуг кибербезопасности"
+        description="Мы предоставляем комплексные решения для защиты вашего бизнеса от современных киберугроз. От тестирования на проникновение до аудита соответствия стандартам."
+        backgroundImage={servicesBg}
+      >
+        <ScrollReveal delay={0.3}>
+          <div className="mt-12">
+            <SecurityServicesInfographic />
+          </div>
+        </ScrollReveal>
+      </HeroSection>
 
       {/* Services Grid */}
-      <section className="pb-24">
+      <section className="py-24 bg-gradient-to-b from-background to-card/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, index) => (
-              <ServiceCard key={index} {...service} />
+              <ScrollReveal key={index} delay={index * 0.1}>
+                <ServiceCard {...service} />
+              </ScrollReveal>
             ))}
           </div>
         </div>

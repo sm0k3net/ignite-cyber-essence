@@ -1,27 +1,46 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Hexagonal shield base -->
-  <path d="M32 4L56 16V40C56 48 46 58 32 62C18 58 8 48 8 40V16L32 4Z" fill="url(#faviconGradient)" stroke="#0d7377" stroke-width="2"/>
+  <!-- Outer hexagon frame -->
+  <path
+    d="M32 2L58 17V47L32 62L6 47V17L32 2Z"
+    fill="url(#faviconGradient)"
+    stroke="#0d7377"
+    stroke-width="1.5"
+  />
   
-  <!-- Inner circuit pattern - eye/radar -->
-  <circle cx="32" cy="32" r="12" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+  <!-- Inner dark area -->
+  <path
+    d="M32 8L52 20V44L32 56L12 44V20L32 8Z"
+    fill="#0f1419"
+    opacity="0.95"
+  />
   
-  <!-- Scanning lines -->
-  <path d="M32 20V32L42 38" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Terminal bracket -->
+  <path
+    d="M22 22L30 32L22 42"
+    stroke="#14b8a6"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
   
-  <!-- Pulse rings -->
-  <circle cx="32" cy="32" r="8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.6"/>
+  <!-- Cursor -->
+  <rect x="34" y="38" width="10" height="3" rx="1" fill="#14b8a6"/>
   
-  <!-- Connection nodes -->
-  <circle cx="32" cy="20" r="2.5" fill="#ffffff"/>
-  <circle cx="42" cy="38" r="2.5" fill="#ffffff"/>
-  <circle cx="22" cy="38" r="2.5" fill="#ffffff"/>
+  <!-- Target crosshair -->
+  <circle cx="40" cy="28" r="5" stroke="#14b8a6" stroke-width="1.5" fill="none"/>
+  <circle cx="40" cy="28" r="2" fill="#ef4444"/>
+  <line x1="40" y1="21" x2="40" y2="25" stroke="#14b8a6" stroke-width="1"/>
+  <line x1="40" y1="31" x2="40" y2="35" stroke="#14b8a6" stroke-width="1"/>
+  <line x1="33" y1="28" x2="37" y2="28" stroke="#14b8a6" stroke-width="1"/>
+  <line x1="43" y1="28" x2="47" y2="28" stroke="#14b8a6" stroke-width="1"/>
   
-  <!-- Additional circuit lines -->
-  <path d="M32 20L22 38" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
-  <path d="M22 38H42" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+  <!-- Corner accents -->
+  <circle cx="32" cy="2" r="2" fill="#14b8a6"/>
+  <circle cx="32" cy="62" r="2" fill="#0d7377"/>
   
   <defs>
-    <linearGradient id="faviconGradient" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+    <linearGradient id="faviconGradient" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
       <stop stop-color="#0d7377"/>
       <stop offset="1" stop-color="#14919b"/>
     </linearGradient>
