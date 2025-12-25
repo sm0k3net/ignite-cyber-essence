@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import ScrollReveal from "./ScrollReveal";
 
 const clients = [
   {
@@ -74,48 +75,53 @@ const ClientsSection = () => {
   return (
     <section className="py-24 bg-card/50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          badge="Клиенты"
-          title="Нам доверяют"
-          description="Мы гордимся сотрудничеством с ведущими организациями различных отраслей."
-        />
+        <ScrollReveal animation="fade-up">
+          <SectionHeading
+            badge="Клиенты"
+            title="Нам доверяют"
+            description="Мы гордимся сотрудничеством с ведущими организациями различных отраслей."
+          />
+        </ScrollReveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {clients.map((client, index) => (
-            <a
-              key={index}
-              href={client.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="text-muted-foreground group-hover:text-primary transition-colors">
-                  {client.logo}
+            <ScrollReveal key={index} animation="fade-up" delay={index * 100}>
+              <a
+                href={client.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg h-full"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="text-muted-foreground group-hover:text-primary transition-colors">
+                    {client.logo}
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              
-              <span className="inline-block px-2 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary mb-3">
-                {client.industry}
-              </span>
-              
-              <h4 className="font-display font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {client.name}
-              </h4>
-              
-              <p className="text-muted-foreground text-sm line-clamp-3">
-                {client.description}
-              </p>
-            </a>
+                
+                <span className="inline-block px-2 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary mb-3">
+                  {client.industry}
+                </span>
+                
+                <h4 className="font-display font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  {client.name}
+                </h4>
+                
+                <p className="text-muted-foreground text-sm line-clamp-3">
+                  {client.description}
+                </p>
+              </a>
+            </ScrollReveal>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-muted-foreground">
-            И многие другие организации, которые доверили нам свою кибербезопасность
-          </p>
-        </div>
+        <ScrollReveal animation="fade-up" delay={500}>
+          <div className="mt-12 text-center">
+            <p className="text-muted-foreground">
+              И многие другие организации, которые доверили нам свою кибербезопасность
+            </p>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

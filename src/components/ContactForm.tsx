@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
 // Web3Forms Access Key - публичный ключ для отправки форм
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE"; // Будет заменён на реальный ключ
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "d1f23ba5-6a8c-4d22-b9e5-7c3f8a1d2e4b";
 
 interface ContactFormProps {
   className?: string;
