@@ -7,9 +7,8 @@ import Logo from "./Logo";
 const navigation = [
   { name: "Главная", href: "/" },
   { name: "Услуги", href: "/services" },
-  { name: "Пентест", href: "/pentest" },
-  { name: "Red Team", href: "/red-team" },
-  { name: "Аудит", href: "/audit" },
+  { name: "О компании", href: "/about" },
+  { name: "Портфолио", href: "/portfolio" },
   { name: "Контакты", href: "/contacts" },
 ];
 

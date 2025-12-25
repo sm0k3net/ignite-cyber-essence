@@ -71,8 +71,13 @@ const Footer = () => {
             <h4 className="font-display font-semibold text-foreground mb-6">Компания</h4>
             <ul className="space-y-3">
               <li>
-                <Link to="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  О нас
+                <Link to="/about" className="text-muted-foreground hover:text-primary text-sm transition-colors">
+                  О компании
+                </Link>
+              </li>
+              <li>
+                <Link to="/portfolio" className="text-muted-foreground hover:text-primary text-sm transition-colors">
+                  Портфолио
                 </Link>
               </li>
               <li>

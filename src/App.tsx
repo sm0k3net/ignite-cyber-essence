@@ -8,6 +8,8 @@ import Services from "./pages/Services";
 import Pentest from "./pages/Pentest";
 import RedTeam from "./pages/RedTeam";
 import Audit from "./pages/Audit";
+import About from "./pages/About";
+import Portfolio from "./pages/Portfolio";
 import Contacts from "./pages/Contacts";
 import NotFound from "./pages/NotFound";
 
@@ -25,6 +27,8 @@ const App = () => (
           <Route path="/pentest" element={<Pentest />} />
           <Route path="/red-team" element={<RedTeam />} />
           <Route path="/audit" element={<Audit />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contacts" element={<Contacts />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
