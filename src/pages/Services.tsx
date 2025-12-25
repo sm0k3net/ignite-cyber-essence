@@ -4,7 +4,7 @@ import ServiceCard from "@/components/ServiceCard";
 import HeroSection from "@/components/HeroSection";
 import CTASection from "@/components/CTASection";
 import ScrollReveal from "@/components/ScrollReveal";
-import SecurityServicesInfographic from "@/components/infographics/SecurityServicesInfographic";
+import ServicesHeroContent from "@/components/ServicesHeroContent";
 import servicesBg from "@/assets/services-bg.jpg";
 
 const services = [
@@ -54,12 +54,13 @@ const services = [
     icon: <Globe className="h-6 w-6" />,
     title: "Социальная инженерия",
     description: "Тестируем уровень осведомлённости сотрудников, выявляем уязвимости в поведении и процессах.",
-    href: "/red-team",
+    href: "/social-engineering",
   },
   {
     icon: <Scan className="h-6 w-6" />,
     title: "Сканирование уязвимостей",
     description: "Регулярные проверки выявляют новые уязвимости в режиме реального времени, позволяя оперативно реагировать.",
+    href: "/vulnerability-scan",
   },
   {
     icon: <Server className="h-6 w-6" />,
@@ -92,9 +93,7 @@ const Services = () => {
         backgroundImage={servicesBg}
       >
         <ScrollReveal delay={0.3}>
-          <div className="mt-12">
-            <SecurityServicesInfographic />
-          </div>
+          <ServicesHeroContent className="mt-12" />
         </ScrollReveal>
       </HeroSection>
 
