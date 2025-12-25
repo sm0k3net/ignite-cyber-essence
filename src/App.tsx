@@ -8,6 +8,8 @@ import Services from "./pages/Services";
 import Pentest from "./pages/Pentest";
 import RedTeam from "./pages/RedTeam";
 import Audit from "./pages/Audit";
+import VulnerabilityScan from "./pages/VulnerabilityScan";
+import SocialEngineering from "./pages/SocialEngineering";
 import About from "./pages/About";
 import Portfolio from "./pages/Portfolio";
 import Contacts from "./pages/Contacts";
@@ -27,6 +29,8 @@ const App = () => (
           <Route path="/pentest" element={<Pentest />} />
           <Route path="/red-team" element={<RedTeam />} />
           <Route path="/audit" element={<Audit />} />
+          <Route path="/vulnerability-scan" element={<VulnerabilityScan />} />
+          <Route path="/social-engineering" element={<SocialEngineering />} />
           <Route path="/about" element={<About />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contacts" element={<Contacts />} />
