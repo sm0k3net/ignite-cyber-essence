@@ -31,7 +31,7 @@ const About = () => {
     <Layout>
       <HeroSection
         badge="О компании"
-        title="Exploit.BY — ваш надёжный партнёр в кибербезопасности"
+        title="Exploit.By — ваш надёжный партнёр в кибербезопасности"
         description="Мы — команда экспертов, которая помогает организациям защищать свои цифровые активы и соответствовать международным стандартам безопасности."
         backgroundImage={aboutBg}
       />
@@ -48,7 +48,7 @@ const About = () => {
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-6">Миссия и ценности</h2>
                 <p className="text-muted-foreground text-lg mb-6">Наша миссия — делать бизнес наших клиентов безопаснее, выявляя и устраняя киберугрозы до того, как они нанесут ущерб.</p>
-                <p className="text-muted-foreground mb-8">Exploit.BY — это бренд компании ООО «Сайберити», специализирующейся на комплексных услугах в области информационной безопасности.</p>
+                <p className="text-muted-foreground mb-8">Exploit.By — это бренд компании ООО «Сайберити», специализирующейся на комплексных услугах в области информационной безопасности.</p>
                 <div className="flex flex-wrap gap-3">
                   {certifications.map((cert) => (
                     <div key={cert.name} className="px-4 py-2 rounded-lg bg-card border border-border/50">

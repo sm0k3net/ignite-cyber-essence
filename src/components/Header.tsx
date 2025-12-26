@@ -23,7 +23,7 @@ const Header = () => {
           <Link to="/" className="flex items-center gap-3 group">
             <Logo size={36} className="text-primary transition-transform group-hover:scale-105" />
             <span className="font-display text-xl font-bold text-foreground">
-              Exploit.BY
+              Exploit.By
             </span>
           </Link>
 

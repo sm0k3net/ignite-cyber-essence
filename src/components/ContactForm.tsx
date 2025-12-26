@@ -47,8 +47,8 @@ const ContactForm = ({ className }: ContactFormProps) => {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Новая заявка с сайта Exploit.BY от ${formData.name}`,
-          from_name: "Exploit.BY Website",
+          subject: `Новая заявка с сайта Exploit.By от ${formData.name}`,
+          from_name: "Exploit.By Website",
           name: formData.name,
           email: formData.email,
           phone: formData.phone || "Не указан",

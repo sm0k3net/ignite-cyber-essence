@@ -12,7 +12,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center gap-3 mb-6">
               <Logo size={32} className="text-primary" />
               <span className="font-display text-lg font-bold text-foreground">
-                Exploit.BY
+                Exploit.By
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
@@ -123,7 +123,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Exploit.BY — ООО "Сайберити", УНП 193792497. Все права защищены.
+            © {new Date().getFullYear()} Exploit.By — ООО "Сайберити", УНП 193792497. Все права защищены.
           </p>
         </div>
       </div>

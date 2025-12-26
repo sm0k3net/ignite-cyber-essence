@@ -13,7 +13,7 @@ interface Message {
 const initialMessages: Message[] = [
   {
     id: 1,
-    text: "Здравствуйте! 👋 Я виртуальный помощник Exploit.BY. Чем могу помочь?",
+    text: "Здравствуйте! 👋 Я виртуальный помощник Exploit.By. Чем могу помочь?",
     isBot: true,
     timestamp: new Date(),
   },
@@ -124,7 +124,7 @@ const ChatWidget = () => {
               <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-card" />
             </div>
             <div>
-              <h4 className="font-semibold text-foreground text-sm">Exploit.BY</h4>
+              <h4 className="font-semibold text-foreground text-sm">Exploit.By</h4>
               <p className="text-xs text-muted-foreground">Онлайн</p>
             </div>
           </div>

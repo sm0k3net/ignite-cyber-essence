@@ -36,7 +36,7 @@ const Contacts = () => {
                   <div className="flex items-center gap-4 mb-6">
                     <Logo size={48} className="text-primary" />
                     <div>
-                      <h3 className="font-display text-xl font-bold text-foreground">Exploit.BY</h3>
+                      <h3 className="font-display text-xl font-bold text-foreground">Exploit.By</h3>
                       <p className="text-muted-foreground text-sm">ООО "Сайберити", УНП 193792497</p>
                     </div>
                   </div>
