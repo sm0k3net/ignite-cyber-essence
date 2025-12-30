@@ -55,25 +55,26 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[92vh] flex items-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img
             src={heroBg}
             alt="Cybersecurity background"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
           <div className="max-w-3xl">
             <ScrollReveal animation="fade-up" delay={100}>
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-2 mb-8">
                 {certifications.map((cert) => (
                   <span
                     key={cert}
-                    className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary border border-primary/20"
+                    className="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-primary/15 text-primary border border-primary/30 backdrop-blur-sm"
                   >
                     {cert}
                   </span>
@@ -82,7 +83,7 @@ const Index = () => {
             </ScrollReveal>
 
             <ScrollReveal animation="fade-up" delay={200}>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground mb-8 leading-tight">
                 Превентивная защита
                 <br />
                 <span className="text-gradient">от киберугроз</span>
@@ -90,7 +91,7 @@ const Index = () => {
             </ScrollReveal>
 
             <ScrollReveal animation="fade-up" delay={300}>
-              <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl">
+              <p className="text-lg sm:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
                 Мы помогаем компаниям выявлять и устранять уязвимости до того, 
                 как ими воспользуются злоумышленники. Комплексная кибербезопасность 
                 и тестирование на проникновение.
@@ -99,13 +100,13 @@ const Index = () => {
 
             <ScrollReveal animation="fade-up" delay={400}>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="gap-2" asChild>
+                <Button size="lg" className="gap-2 text-base" asChild>
                   <Link to="/services">
                     Наши услуги
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild>
+                <Button size="lg" variant="outline" className="text-base" asChild>
                   <Link to="/contacts">Получить консультацию</Link>
                 </Button>
               </div>
@@ -113,20 +114,26 @@ const Index = () => {
 
             {/* Trust indicators */}
             <ScrollReveal animation="fade-up" delay={500}>
-              <div className="mt-16 pt-8 border-t border-border/50">
-                <p className="text-sm text-muted-foreground mb-4">Обеспечиваем:</p>
-                <div className="flex flex-wrap gap-6">
-                  <div className="flex items-center gap-2">
-                    <Shield className="h-5 w-5 text-primary" />
-                    <span className="text-sm text-foreground">Соответствие стандартам</span>
+              <div className="mt-16 lg:mt-20 pt-8 border-t border-border/40">
+                <p className="text-sm text-muted-foreground mb-5 font-medium">Обеспечиваем:</p>
+                <div className="flex flex-wrap gap-x-8 gap-y-4">
+                  <div className="flex items-center gap-2.5 group">
+                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                      <Shield className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm text-foreground font-medium">Соответствие стандартам</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Target className="h-5 w-5 text-primary" />
-                    <span className="text-sm text-foreground">Защиту активов</span>
+                  <div className="flex items-center gap-2.5 group">
+                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                      <Target className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm text-foreground font-medium">Защиту активов</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Users2 className="h-5 w-5 text-primary" />
-                    <span className="text-sm text-foreground">Готовность персонала</span>
+                  <div className="flex items-center gap-2.5 group">
+                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                      <Users2 className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm text-foreground font-medium">Готовность персонала</span>
                   </div>
                 </div>
               </div>
@@ -139,7 +146,7 @@ const Index = () => {
       <StatsSection />
 
       {/* Services */}
-      <section className="py-24">
+      <section className="py-20 lg:py-28">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal animation="fade-up">
             <SectionHeading
@@ -149,18 +156,18 @@ const Index = () => {
             />
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
             {services.map((service, index) => (
-              <ScrollReveal key={index} animation="fade-up" delay={index * 100}>
+              <ScrollReveal key={index} animation="fade-up" delay={index * 80}>
                 <ServiceCard {...service} />
               </ScrollReveal>
             ))}
           </div>
 
-          <ScrollReveal animation="fade-up" delay={600}>
-            <div className="text-center mt-12">
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/services" className="gap-2">
+          <ScrollReveal animation="fade-up" delay={500}>
+            <div className="text-center mt-14">
+              <Button variant="outline" size="lg" className="gap-2" asChild>
+                <Link to="/services">
                   Все услуги
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -171,9 +178,14 @@ const Index = () => {
       </section>
 
       {/* Why Us */}
-      <section className="py-24 bg-card/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-20 lg:py-28 bg-card/50 backdrop-blur-sm relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent" />
+        </div>
+        
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
               <ScrollReveal animation="fade-right">
                 <SectionHeading
@@ -183,17 +195,17 @@ const Index = () => {
                 />
               </ScrollReveal>
               
-              <div className="space-y-6">
+              <div className="space-y-6 lg:space-y-8">
                 <ScrollReveal animation="fade-right" delay={100}>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Shield className="h-6 w-6 text-primary" />
+                  <div className="flex gap-4 lg:gap-5 p-4 rounded-xl hover:bg-background/50 transition-colors duration-300">
+                    <div className="flex-shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                      <Shield className="h-6 w-6 lg:h-7 lg:w-7 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-display font-semibold text-foreground mb-2">
+                      <h4 className="font-display font-semibold text-foreground mb-2 text-lg">
                         Международные сертификаты
                       </h4>
-                      <p className="text-muted-foreground text-sm">
+                      <p className="text-muted-foreground text-sm leading-relaxed">
                         Наша команда имеет сертификаты CEH, CISSP, ICSI и опыт реального противодействия атакам.
                       </p>
                     </div>
@@ -201,15 +213,15 @@ const Index = () => {
                 </ScrollReveal>
 
                 <ScrollReveal animation="fade-right" delay={200}>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Target className="h-6 w-6 text-primary" />
+                  <div className="flex gap-4 lg:gap-5 p-4 rounded-xl hover:bg-background/50 transition-colors duration-300">
+                    <div className="flex-shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Target className="h-6 w-6 lg:h-7 lg:w-7 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-display font-semibold text-foreground mb-2">
+                      <h4 className="font-display font-semibold text-foreground mb-2 text-lg">
                         Индивидуальный подход
                       </h4>
-                      <p className="text-muted-foreground text-sm">
+                      <p className="text-muted-foreground text-sm leading-relaxed">
                         Каждый проект уникален. Мы разрабатываем стратегию защиты под ваши конкретные потребности.
                       </p>
                     </div>
@@ -217,15 +229,15 @@ const Index = () => {
                 </ScrollReveal>
 
                 <ScrollReveal animation="fade-right" delay={300}>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <FileSearch className="h-6 w-6 text-primary" />
+                  <div className="flex gap-4 lg:gap-5 p-4 rounded-xl hover:bg-background/50 transition-colors duration-300">
+                    <div className="flex-shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <FileSearch className="h-6 w-6 lg:h-7 lg:w-7 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-display font-semibold text-foreground mb-2">
+                      <h4 className="font-display font-semibold text-foreground mb-2 text-lg">
                         Детальная отчётность
                       </h4>
-                      <p className="text-muted-foreground text-sm">
+                      <p className="text-muted-foreground text-sm leading-relaxed">
                         Предоставляем подробные отчёты с практическими рекомендациями по устранению уязвимостей.
                       </p>
                     </div>
@@ -235,34 +247,34 @@ const Index = () => {
             </div>
 
             <div className="relative">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 lg:gap-5">
+                <div className="space-y-4 lg:space-y-5">
                   <ScrollReveal animation="zoom-in" delay={100}>
-                    <div className="p-6 rounded-2xl bg-card border border-border/50 shadow-card">
-                      <Cloud className="h-8 w-8 text-primary mb-4" />
+                    <div className="p-5 lg:p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/40 shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group">
+                      <Cloud className="h-8 w-8 text-primary mb-4 group-hover:scale-110 transition-transform duration-300" />
                       <h5 className="font-display font-semibold text-foreground mb-2">Cloud</h5>
                       <p className="text-muted-foreground text-sm">Пентест облачных сервисов</p>
                     </div>
                   </ScrollReveal>
                   <ScrollReveal animation="zoom-in" delay={200}>
-                    <div className="p-6 rounded-2xl bg-card border border-border/50 shadow-card">
-                      <Network className="h-8 w-8 text-primary mb-4" />
+                    <div className="p-5 lg:p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/40 shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group">
+                      <Network className="h-8 w-8 text-primary mb-4 group-hover:scale-110 transition-transform duration-300" />
                       <h5 className="font-display font-semibold text-foreground mb-2">Network</h5>
                       <p className="text-muted-foreground text-sm">Анализ сетевой инфраструктуры</p>
                     </div>
                   </ScrollReveal>
                 </div>
-                <div className="space-y-4 mt-8">
+                <div className="space-y-4 lg:space-y-5 mt-8 lg:mt-10">
                   <ScrollReveal animation="zoom-in" delay={300}>
-                    <div className="p-6 rounded-2xl bg-card border border-border/50 shadow-card">
-                      <Smartphone className="h-8 w-8 text-primary mb-4" />
+                    <div className="p-5 lg:p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/40 shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group">
+                      <Smartphone className="h-8 w-8 text-primary mb-4 group-hover:scale-110 transition-transform duration-300" />
                       <h5 className="font-display font-semibold text-foreground mb-2">Mobile</h5>
                       <p className="text-muted-foreground text-sm">Тестирование приложений</p>
                     </div>
                   </ScrollReveal>
                   <ScrollReveal animation="zoom-in" delay={400}>
-                    <div className="p-6 rounded-2xl bg-card border border-border/50 shadow-card">
-                      <Server className="h-8 w-8 text-primary mb-4" />
+                    <div className="p-5 lg:p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/40 shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group">
+                      <Server className="h-8 w-8 text-primary mb-4 group-hover:scale-110 transition-transform duration-300" />
                       <h5 className="font-display font-semibold text-foreground mb-2">IoT</h5>
                       <p className="text-muted-foreground text-sm">Анализ IoT-устройств</p>
                     </div>

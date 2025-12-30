@@ -1,30 +1,34 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Send, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
 
 const Footer = () => {
   return (
-    <footer className="relative bg-card border-t border-border/50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="relative bg-card/80 backdrop-blur-md border-t border-border/30">
+      {/* Decorative gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent pointer-events-none" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-6">
-              <Logo size={32} className="text-primary" />
-              <span className="font-display text-lg font-bold text-foreground">
+            <Link to="/" className="inline-flex items-center gap-3 mb-6 group">
+              <Logo size={36} className="text-primary transition-transform duration-300 group-hover:scale-110" />
+              <span className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
                 Exploit.By
               </span>
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-8">
               Комплексная кибербезопасность и тестирование на проникновение. 
               Защищаем ваш бизнес от киберугроз.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                className="p-2.5 rounded-xl bg-muted/50 text-muted-foreground hover:text-primary-foreground hover:bg-primary border border-border/50 hover:border-primary transition-all duration-300"
+                aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
@@ -32,7 +36,8 @@ const Footer = () => {
                 href="https://t.me"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                className="p-2.5 rounded-xl bg-muted/50 text-muted-foreground hover:text-primary-foreground hover:bg-primary border border-border/50 hover:border-primary transition-all duration-300"
+                aria-label="Telegram"
               >
                 <Send className="h-5 w-5" />
               </a>
@@ -41,77 +46,87 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-6">Услуги</h4>
+            <h4 className="font-display font-semibold text-foreground mb-6 text-sm uppercase tracking-wider">
+              Услуги
+            </h4>
             <ul className="space-y-3">
-              <li>
-                <Link to="/pentest" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Тестирование на проникновение
-                </Link>
-              </li>
-              <li>
-                <Link to="/red-team" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Красная команда (Red Team)
-                </Link>
-              </li>
-              <li>
-                <Link to="/audit" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Аудит информационной безопасности
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Все услуги →
-                </Link>
-              </li>
+              {[
+                { to: "/pentest", label: "Тестирование на проникновение" },
+                { to: "/red-team", label: "Красная команда (Red Team)" },
+                { to: "/audit", label: "Аудит информационной безопасности" },
+                { to: "/vulnerability-scan", label: "Сканирование на уязвимости" },
+                { to: "/social-engineering", label: "Социальная инженерия" },
+              ].map((link) => (
+                <li key={link.to}>
+                  <Link 
+                    to={link.to} 
+                    className="group inline-flex items-center gap-1 text-muted-foreground hover:text-primary text-sm transition-colors duration-200"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-6">Компания</h4>
+            <h4 className="font-display font-semibold text-foreground mb-6 text-sm uppercase tracking-wider">
+              Компания
+            </h4>
             <ul className="space-y-3">
-              <li>
-                <Link to="/about" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  О компании
-                </Link>
-              </li>
-              <li>
-                <Link to="/portfolio" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Портфолио
-                </Link>
-              </li>
-              <li>
-                <Link to="/contacts" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                  Контакты
-                </Link>
-              </li>
+              {[
+                { to: "/about", label: "О компании" },
+                { to: "/services", label: "Все услуги" },
+                { to: "/portfolio", label: "Портфолио" },
+                { to: "/contacts", label: "Контакты" },
+              ].map((link) => (
+                <li key={link.to}>
+                  <Link 
+                    to={link.to} 
+                    className="group inline-flex items-center gap-1 text-muted-foreground hover:text-primary text-sm transition-colors duration-200"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-display font-semibold text-foreground mb-6">Контакты</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                <a href="mailto:info@exploit.by" className="text-muted-foreground hover:text-primary text-sm transition-colors">
+            <h4 className="font-display font-semibold text-foreground mb-6 text-sm uppercase tracking-wider">
+              Контакты
+            </h4>
+            <ul className="space-y-5">
+              <li className="flex items-start gap-3 group">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                  <Mail className="h-4 w-4" />
+                </div>
+                <a href="mailto:info@exploit.by" className="text-muted-foreground hover:text-primary text-sm transition-colors duration-200 pt-1">
                   info@exploit.by
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                <div className="space-y-1">
-                  <a href="tel:+375259090553" className="block text-muted-foreground hover:text-primary text-sm transition-colors">
+              <li className="flex items-start gap-3 group">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                  <Phone className="h-4 w-4" />
+                </div>
+                <div className="space-y-1 pt-1">
+                  <a href="tel:+375259090553" className="block text-muted-foreground hover:text-primary text-sm transition-colors duration-200">
                     +375 25 909 05 53
                   </a>
-                  <a href="tel:+375259090557" className="block text-muted-foreground hover:text-primary text-sm transition-colors">
+                  <a href="tel:+375259090557" className="block text-muted-foreground hover:text-primary text-sm transition-colors duration-200">
                     +375 25 909 05 57
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                <span className="text-muted-foreground text-sm">
+              <li className="flex items-start gap-3 group">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <span className="text-muted-foreground text-sm pt-1">
                   Республика Беларусь, 220114,<br />
                   г. Минск, ул. Макаенка, д. 12Г, пом. 257
                 </span>
@@ -121,9 +136,12 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="mt-16 pt-8 border-t border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="mt-16 pt-8 border-t border-border/30 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Exploit.By — ООО "Сайберити", УНП 193792497. Все права защищены.
+            © {new Date().getFullYear()} Exploit.By — ООО "Сайберити", УНП 193792497
+          </p>
+          <p className="text-muted-foreground/60 text-xs">
+            Все права защищены
           </p>
         </div>
       </div>
