@@ -17,12 +17,12 @@ const Header = () => {
   const location = useLocation();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border/40 shadow-sm">
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-18 items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <Logo size={36} className="text-primary transition-transform group-hover:scale-105" />
-            <span className="font-display text-xl font-bold text-foreground">
+            <Logo size={38} className="text-primary transition-all duration-300 group-hover:scale-105 group-hover:text-accent" />
+            <span className="font-display text-xl font-bold text-foreground tracking-tight">
               Exploit.By
             </span>
           </Link>
@@ -33,10 +33,10 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
                   location.pathname === item.href
-                    ? "text-primary bg-primary/10"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "text-primary bg-primary/10 shadow-sm"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
                 }`}
               >
                 {item.name}
