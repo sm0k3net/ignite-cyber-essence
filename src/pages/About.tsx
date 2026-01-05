@@ -21,25 +21,25 @@ const certifications = [
 const milestones = [
   { 
     year: "2024", 
-    quarter: "Q1",
+    quarter: "Q4 (ноябрь)",
     title: "Основание компании", 
-    description: "Создание ООО «Сайберити» и бренда Exploit.By. Формирование команды специалистов по кибербезопасности.",
+    description: "Создание ООО «Сайберити» и бренда Exploit.By в конце ноября. Формирование команды экспертов по кибербезопасности.",
     icon: <Building2 className="h-5 w-5" />,
+    highlight: true
+  },
+  { 
+    year: "2024", 
+    quarter: "Q4 (декабрь)",
+    title: "Подготовка инфраструктуры", 
+    description: "Настройка рабочих процессов, развёртывание инфраструктуры, разработка сайта и подготовка к активной работе.",
+    icon: <Handshake className="h-5 w-5" />,
     highlight: false
   },
   { 
     year: "2024", 
-    quarter: "Q2-Q4",
-    title: "Первый контракт и развитие", 
+    quarter: "Q4",
+    title: "Первый контракт", 
     description: "Заключение первого долгосрочного контракта. Начало сотрудничества, которое продолжается по сей день — уже второй год работаем с этим клиентом.",
-    icon: <Handshake className="h-5 w-5" />,
-    highlight: true
-  },
-  { 
-    year: "2025", 
-    quarter: "Q1",
-    title: "Расширение команды", 
-    description: "Масштабирование команды экспертов. Успешное выполнение более 10 проектов различного формата. Получение положительных рекомендаций от клиентов.",
     icon: <TrendingUp className="h-5 w-5" />,
     highlight: false
   },
@@ -97,9 +97,9 @@ const milestones = [
 ];
 
 const achievements = [
-  { value: "10+", label: "Проектов", description: "успешно выполнено" },
+  { value: "20+", label: "Проектов", description: "успешно выполнено" },
   { value: "5+", label: "Стран", description: "география клиентов" },
-  { value: "2", label: "Года", description: "успешной работы" },
+  { value: "10", label: "Экспертов", description: "в команде" },
   { value: "100%", label: "Клиентов", description: "рекомендуют нас" },
 ];
 

@@ -24,7 +24,7 @@ const Footer = () => {
             </p>
             <div className="flex gap-3">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/95046349"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-xl bg-muted/50 text-muted-foreground hover:text-primary-foreground hover:bg-primary border border-border/50 hover:border-primary transition-all duration-300"
@@ -33,7 +33,7 @@ const Footer = () => {
                 <Linkedin className="h-5 w-5" />
               </a>
               <a
-                href="https://t.me"
+                href="https://t.me/exploit_by"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-xl bg-muted/50 text-muted-foreground hover:text-primary-foreground hover:bg-primary border border-border/50 hover:border-primary transition-all duration-300"
@@ -127,8 +127,8 @@ const Footer = () => {
                   <MapPin className="h-4 w-4" />
                 </div>
                 <span className="text-muted-foreground text-sm pt-1">
-                  Республика Беларусь, 220114,<br />
-                  г. Минск, ул. Макаенка, д. 12Г, пом. 257
+                  220114 г. Минск,<br />
+                  проспект Независимости, 169
                 </span>
               </li>
             </ul>
