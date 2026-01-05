@@ -56,25 +56,30 @@ const Index = () => {
     <Layout>
       {/* Hero Section */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden">
-        {/* Background Image */}
+        {/* Background Image with enhanced overlay */}
         <div className="absolute inset-0">
           <img
             src={heroBg}
             alt="Cybersecurity background"
             className="w-full h-full object-cover scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/60" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+          {/* Animated scan line effect */}
+          <div className="absolute inset-0 overflow-hidden opacity-10">
+            <div className="absolute w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" style={{ top: '30%' }} />
+            <div className="absolute w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" style={{ top: '60%', animationDelay: '1s' }} />
+          </div>
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
           <div className="max-w-3xl">
             <ScrollReveal animation="fade-up" delay={100}>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {certifications.map((cert) => (
+              <div className="flex flex-wrap gap-2.5 mb-8">
+                {certifications.map((cert, index) => (
                   <span
                     key={cert}
-                    className="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-primary/15 text-primary border border-primary/30 backdrop-blur-sm"
+                    className={`px-4 py-2 text-xs font-bold rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm hover:bg-primary/20 transition-all duration-300 stagger-${index + 1}`}
                   >
                     {cert}
                   </span>
@@ -86,7 +91,7 @@ const Index = () => {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground mb-8 leading-tight">
                 Превентивная защита
                 <br />
-                <span className="text-gradient">от киберугроз</span>
+                <span className="text-gradient text-glow">от киберугроз</span>
               </h1>
             </ScrollReveal>
 
@@ -100,13 +105,13 @@ const Index = () => {
 
             <ScrollReveal animation="fade-up" delay={400}>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="gap-2 text-base" asChild>
+                <Button size="lg" className="gap-2 text-base group" asChild>
                   <Link to="/services">
                     Наши услуги
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" className="text-base" asChild>
+                <Button size="lg" variant="outline" className="text-base hover:bg-primary/5" asChild>
                   <Link to="/contacts">Получить консультацию</Link>
                 </Button>
               </div>
@@ -115,26 +120,20 @@ const Index = () => {
             {/* Trust indicators */}
             <ScrollReveal animation="fade-up" delay={500}>
               <div className="mt-16 lg:mt-20 pt-8 border-t border-border/40">
-                <p className="text-sm text-muted-foreground mb-5 font-medium">Обеспечиваем:</p>
-                <div className="flex flex-wrap gap-x-8 gap-y-4">
-                  <div className="flex items-center gap-2.5 group">
-                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                      <Shield className="h-4 w-4" />
+                <p className="text-sm text-muted-foreground mb-6 font-medium uppercase tracking-wider">Обеспечиваем:</p>
+                <div className="flex flex-wrap gap-x-10 gap-y-4">
+                  {[
+                    { icon: Shield, text: "Соответствие стандартам" },
+                    { icon: Target, text: "Защиту активов" },
+                    { icon: Users2, text: "Готовность персонала" },
+                  ].map((item, index) => (
+                    <div key={index} className="flex items-center gap-3 group cursor-default">
+                      <div className="p-2 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow">
+                        <item.icon className="h-4 w-4" />
+                      </div>
+                      <span className="text-sm text-foreground font-medium group-hover:text-primary transition-colors">{item.text}</span>
                     </div>
-                    <span className="text-sm text-foreground font-medium">Соответствие стандартам</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 group">
-                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                      <Target className="h-4 w-4" />
-                    </div>
-                    <span className="text-sm text-foreground font-medium">Защиту активов</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 group">
-                    <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                      <Users2 className="h-4 w-4" />
-                    </div>
-                    <span className="text-sm text-foreground font-medium">Готовность персонала</span>
-                  </div>
+                  ))}
                 </div>
               </div>
             </ScrollReveal>
