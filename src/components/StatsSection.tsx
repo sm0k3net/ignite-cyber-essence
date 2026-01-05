@@ -4,18 +4,18 @@ import ScrollReveal from "./ScrollReveal";
 const stats = [
   {
     icon: <Shield className="h-6 w-6" />,
-    value: "150+",
+    value: "20+",
     label: "Успешных проектов",
   },
   {
     icon: <Users className="h-6 w-6" />,
-    value: "50+",
+    value: "5+",
     label: "Корпоративных клиентов",
   },
   {
     icon: <Award className="h-6 w-6" />,
-    value: "CEH, CISSP",
-    label: "Сертификаты команды",
+    value: "10",
+    label: "Человек в команде",
   },
   {
     icon: <CheckCircle className="h-6 w-6" />,

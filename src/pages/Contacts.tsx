@@ -11,7 +11,7 @@ const contactInfo = [
   { icon: <Mail className="h-6 w-6" />, title: "Email", value: "info@exploit.by", href: "mailto:info@exploit.by" },
   { icon: <Phone className="h-6 w-6" />, title: "Телефон", value: "+375 25 909 05 53", href: "tel:+375259090553" },
   { icon: <Phone className="h-6 w-6" />, title: "Телефон", value: "+375 25 909 05 57", href: "tel:+375259090557" },
-  { icon: <MapPin className="h-6 w-6" />, title: "Адрес", value: "г. Минск, ул. Макаенка, д. 12Г, пом. 257" },
+  { icon: <MapPin className="h-6 w-6" />, title: "Адрес", value: "220114 г. Минск, проспект Независимости, 169" },
 ];
 
 const quickLinks = [
@@ -148,7 +148,7 @@ const Contacts = () => {
                       <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
                       <div>
                         <p className="font-medium text-foreground">Юридический адрес</p>
-                        <p>Республика Беларусь, 220114, г. Минск, ул. Макаенка, д. 12Г, пом. 257</p>
+                        <p>220114 г. Минск, проспект Независимости, 169</p>
                       </div>
                     </div>
                   </div>

@@ -41,7 +41,7 @@ const ChatWidget = () => {
             </div>
             <div>
               <h4 className="font-display font-semibold text-foreground text-sm">Exploit.By AI</h4>
-              <p className="text-xs text-muted-foreground">Онлайн • Powered by n8n</p>
+              <p className="text-xs text-muted-foreground">Онлайн • Готов помочь</p>
             </div>
           </div>
           <div className="flex items-center gap-1">
