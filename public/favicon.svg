@@ -1,48 +1,79 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Outer hexagon frame -->
+  <defs>
+    <linearGradient id="faviconShieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#0d7377" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#14919b" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="faviconStrokeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0d7377"/>
+    </linearGradient>
+    <filter id="faviconGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer shield -->
   <path
-    d="M32 2L58 17V47L32 62L6 47V17L32 2Z"
-    fill="url(#faviconGradient)"
-    stroke="#0d7377"
+    d="M32 4L56 16V38C56 46 46 54 32 60C18 54 8 46 8 38V16L32 4Z"
+    fill="url(#faviconShieldGradient)"
+    stroke="url(#faviconStrokeGradient)"
     stroke-width="1.5"
   />
   
-  <!-- Inner dark area -->
+  <!-- Inner shield area -->
   <path
-    d="M32 8L52 20V44L32 56L12 44V20L32 8Z"
+    d="M32 9L51 19V37C51 43.5 43 50 32 55C21 50 13 43.5 13 37V19L32 9Z"
     fill="#0f1419"
     opacity="0.95"
   />
   
-  <!-- Terminal bracket -->
-  <path
-    d="M22 22L30 32L22 42"
-    stroke="#14b8a6"
-    stroke-width="3"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    fill="none"
-  />
+  <!-- Circuit lines -->
+  <g opacity="0.3" stroke="#14b8a6" stroke-width="0.5">
+    <path d="M18 22H14"/>
+    <path d="M50 22H46"/>
+    <path d="M18 34H14"/>
+    <path d="M50 34H46"/>
+    <circle cx="14" cy="22" r="1" fill="#14b8a6"/>
+    <circle cx="50" cy="22" r="1" fill="#14b8a6"/>
+    <circle cx="14" cy="34" r="1" fill="#14b8a6"/>
+    <circle cx="50" cy="34" r="1" fill="#14b8a6"/>
+  </g>
   
-  <!-- Cursor -->
-  <rect x="34" y="38" width="10" height="3" rx="1" fill="#14b8a6"/>
+  <!-- Terminal bracket -->
+  <g filter="url(#faviconGlow)">
+    <path
+      d="M22 20L31 32L22 44"
+      stroke="#14b8a6"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+    
+    <!-- Cursor -->
+    <rect x="34" y="40" width="10" height="3" rx="1.5" fill="#14b8a6"/>
+  </g>
   
   <!-- Target crosshair -->
-  <circle cx="40" cy="28" r="5" stroke="#14b8a6" stroke-width="1.5" fill="none"/>
-  <circle cx="40" cy="28" r="2" fill="#ef4444"/>
-  <line x1="40" y1="21" x2="40" y2="25" stroke="#14b8a6" stroke-width="1"/>
-  <line x1="40" y1="31" x2="40" y2="35" stroke="#14b8a6" stroke-width="1"/>
-  <line x1="33" y1="28" x2="37" y2="28" stroke="#14b8a6" stroke-width="1"/>
-  <line x1="43" y1="28" x2="47" y2="28" stroke="#14b8a6" stroke-width="1"/>
+  <g filter="url(#faviconGlow)">
+    <circle cx="40" cy="26" r="8" stroke="#14b8a6" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <circle cx="40" cy="26" r="5" stroke="#14b8a6" stroke-width="1.5" fill="none"/>
+    <circle cx="40" cy="26" r="2" fill="#ef4444"/>
+    <line x1="40" y1="16" x2="40" y2="20" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="40" y1="32" x2="40" y2="36" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="30" y1="26" x2="34" y2="26" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="46" y1="26" x2="50" y2="26" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
   
-  <!-- Corner accents -->
-  <circle cx="32" cy="2" r="2" fill="#14b8a6"/>
-  <circle cx="32" cy="62" r="2" fill="#0d7377"/>
-  
-  <defs>
-    <linearGradient id="faviconGradient" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0d7377"/>
-      <stop offset="1" stop-color="#14919b"/>
-    </linearGradient>
-  </defs>
+  <!-- Accents -->
+  <circle cx="32" cy="4" r="2.5" fill="#14b8a6"/>
+  <circle cx="32" cy="58" r="2" fill="#0d7377" opacity="0.8"/>
+  <circle cx="8" cy="28" r="1.5" fill="#14b8a6" opacity="0.5"/>
+  <circle cx="56" cy="28" r="1.5" fill="#14b8a6" opacity="0.5"/>
 </svg>
