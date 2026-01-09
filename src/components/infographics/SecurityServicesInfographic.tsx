@@ -1,135 +1,124 @@
+import { Shield, Target, FileSearch, Cloud, Smartphone, Network, Users } from "lucide-react";
+import { Link } from "react-router-dom";
+
 const SecurityServicesInfographic = () => {
+  const services = [
+    { icon: Target, title: "Пентест", color: "primary", href: "/pentest", angle: 0 },
+    { icon: Shield, title: "Red Team", color: "destructive", href: "/red-team", angle: 51.4 },
+    { icon: FileSearch, title: "Аудит", color: "primary", href: "/audit", angle: 102.8 },
+    { icon: Cloud, title: "Облако", color: "primary", href: "/pentest/cloud", angle: 154.2 },
+    { icon: Smartphone, title: "Мобильные", color: "primary", href: "/pentest/mobile", angle: 205.6 },
+    { icon: Network, title: "Сети", color: "primary", href: "/pentest/network", angle: 257 },
+    { icon: Users, title: "Соц. инженерия", color: "accent", href: "/social-engineering", angle: 308.4 },
+  ];
+
   return (
-    <svg
-      viewBox="0 0 400 400"
-      className="w-full max-w-md mx-auto h-auto"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Outer Ring */}
-      <circle
-        cx="200"
-        cy="200"
-        r="180"
-        stroke="hsl(var(--border))"
-        strokeWidth="2"
-        strokeDasharray="10,5"
-        fill="none"
-        className="animate-[spin_60s_linear_infinite]"
-      />
-
-      {/* Middle Ring */}
-      <circle
-        cx="200"
-        cy="200"
-        r="140"
-        stroke="hsl(var(--primary) / 0.3)"
-        strokeWidth="2"
-        fill="none"
-      />
-
-      {/* Inner Ring */}
-      <circle
-        cx="200"
-        cy="200"
-        r="100"
-        stroke="hsl(var(--primary) / 0.5)"
-        strokeWidth="2"
-        fill="hsl(var(--primary) / 0.05)"
-      />
-
-      {/* Central Shield */}
-      <g transform="translate(165, 155)">
-        <path
-          d="M35 5L65 18V45C65 65 50 78 35 85C20 78 5 65 5 45V18L35 5Z"
-          fill="hsl(var(--primary) / 0.3)"
-          stroke="hsl(var(--primary))"
-          strokeWidth="2"
-        />
-        <path
-          d="M25 45L32 52L48 35"
-          stroke="hsl(var(--primary-foreground))"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      </g>
-
-      {/* Service Nodes */}
-      {/* Pentest */}
-      <g transform="translate(175, 30)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--primary))" strokeWidth="2" />
-        <circle cx="25" cy="25" r="10" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" />
-        <circle cx="25" cy="25" r="4" fill="hsl(var(--primary))" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Пентест</text>
-      </g>
-
-      {/* Red Team */}
-      <g transform="translate(300, 90)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--destructive))" strokeWidth="2" />
-        <circle cx="25" cy="25" r="8" fill="none" stroke="hsl(var(--destructive))" strokeWidth="1.5" />
-        <line x1="17" y1="17" x2="33" y2="33" stroke="hsl(var(--destructive))" strokeWidth="1.5" />
-        <line x1="33" y1="17" x2="17" y2="33" stroke="hsl(var(--destructive))" strokeWidth="1.5" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Red Team</text>
-      </g>
-
-      {/* Audit */}
-      <g transform="translate(320, 200)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--primary))" strokeWidth="2" />
-        <rect x="16" y="15" width="18" height="22" rx="2" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" />
-        <line x1="20" y1="21" x2="30" y2="21" stroke="hsl(var(--primary))" strokeWidth="1" />
-        <line x1="20" y1="26" x2="30" y2="26" stroke="hsl(var(--primary))" strokeWidth="1" />
-        <line x1="20" y1="31" x2="26" y2="31" stroke="hsl(var(--primary))" strokeWidth="1" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Аудит</text>
-      </g>
-
-      {/* Cloud */}
-      <g transform="translate(280, 300)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--primary))" strokeWidth="2" />
-        <ellipse cx="25" cy="28" rx="12" ry="8" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" />
-        <circle cx="20" cy="24" r="5" stroke="hsl(var(--primary))" strokeWidth="1" fill="none" />
-        <circle cx="30" cy="24" r="4" stroke="hsl(var(--primary))" strokeWidth="1" fill="none" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Облако</text>
-      </g>
-
-      {/* Mobile */}
-      <g transform="translate(100, 300)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--primary))" strokeWidth="2" />
-        <rect x="18" y="14" width="14" height="24" rx="2" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" />
-        <line x1="21" y1="18" x2="29" y2="18" stroke="hsl(var(--primary))" strokeWidth="1" />
-        <circle cx="25" cy="34" r="2" stroke="hsl(var(--primary))" strokeWidth="1" fill="none" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Мобильные</text>
-      </g>
-
-      {/* Network */}
-      <g transform="translate(55, 200)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--primary))" strokeWidth="2" />
-        <circle cx="25" cy="20" r="4" fill="hsl(var(--primary))" />
-        <circle cx="16" cy="32" r="3" fill="hsl(var(--primary))" />
-        <circle cx="34" cy="32" r="3" fill="hsl(var(--primary))" />
-        <line x1="25" y1="24" x2="18" y2="30" stroke="hsl(var(--primary))" strokeWidth="1" />
-        <line x1="25" y1="24" x2="32" y2="30" stroke="hsl(var(--primary))" strokeWidth="1" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Сети</text>
-      </g>
-
-      {/* Social Engineering */}
-      <g transform="translate(75, 90)">
-        <circle cx="25" cy="25" r="22" fill="hsl(var(--card))" stroke="hsl(var(--accent))" strokeWidth="2" />
-        <circle cx="25" cy="20" r="6" stroke="hsl(var(--accent))" strokeWidth="1.5" fill="none" />
-        <path d="M15 38C15 32 20 28 25 28C30 28 35 32 35 38" stroke="hsl(var(--accent))" strokeWidth="1.5" fill="none" />
-        <text x="25" y="65" textAnchor="middle" fill="hsl(var(--foreground))" className="text-[8px]">Соц. инженерия</text>
-      </g>
-
-      {/* Connecting Lines */}
-      <line x1="200" y1="55" x2="200" y2="155" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-      <line x1="325" y1="115" x2="235" y2="175" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-      <line x1="345" y1="225" x2="235" y2="210" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-      <line x1="305" y1="325" x2="220" y2="245" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-      <line x1="125" y1="325" x2="180" y2="245" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-      <line x1="80" y1="225" x2="165" y2="210" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-      <line x1="100" y1="115" x2="165" y2="175" stroke="hsl(var(--primary) / 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-    </svg>
+    <div className="relative w-full max-w-lg mx-auto aspect-square">
+      {/* Animated outer ring */}
+      <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/20 animate-[spin_60s_linear_infinite]" />
+      
+      {/* Middle ring with gradient */}
+      <div className="absolute inset-8 rounded-full border border-primary/30 bg-gradient-to-br from-primary/5 to-transparent" />
+      
+      {/* Inner ring */}
+      <div className="absolute inset-16 rounded-full border border-primary/40 bg-card/50 backdrop-blur-sm" />
+      
+      {/* Center shield */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="relative group">
+          {/* Glow effect */}
+          <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl group-hover:blur-3xl transition-all duration-500" />
+          
+          {/* Shield container */}
+          <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 border-2 border-primary/50 flex items-center justify-center shadow-2xl shadow-primary/20">
+            <Shield className="w-12 h-12 text-primary" strokeWidth={1.5} />
+          </div>
+          
+          {/* Pulse rings */}
+          <div className="absolute inset-0 rounded-full border border-primary/30 animate-ping" style={{ animationDuration: '3s' }} />
+          <div className="absolute inset-[-8px] rounded-full border border-primary/20 animate-ping" style={{ animationDuration: '3s', animationDelay: '1s' }} />
+        </div>
+      </div>
+      
+      {/* Service nodes */}
+      {services.map((service, index) => {
+        const radius = 42; // percentage from center
+        const angleRad = (service.angle * Math.PI) / 180;
+        const x = 50 + radius * Math.cos(angleRad - Math.PI / 2);
+        const y = 50 + radius * Math.sin(angleRad - Math.PI / 2);
+        
+        return (
+          <Link
+            key={index}
+            to={service.href}
+            className="absolute group"
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            {/* Connection line */}
+            <svg
+              className="absolute pointer-events-none"
+              style={{
+                width: '200px',
+                height: '200px',
+                left: '50%',
+                top: '50%',
+                transform: 'translate(-50%, -50%)',
+              }}
+            >
+              <line
+                x1="100"
+                y1="100"
+                x2="100"
+                y2="100"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="4,4"
+                className={`text-${service.color}/30`}
+              />
+            </svg>
+            
+            {/* Node */}
+            <div className="relative">
+              {/* Hover glow */}
+              <div className={`absolute inset-0 rounded-xl bg-${service.color}/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+              
+              {/* Icon container */}
+              <div className={`relative w-14 h-14 rounded-xl bg-card border-2 border-${service.color}/50 flex items-center justify-center shadow-lg group-hover:shadow-${service.color}/20 group-hover:scale-110 group-hover:border-${service.color} transition-all duration-300`}>
+                <service.icon className={`w-6 h-6 text-${service.color}`} />
+              </div>
+              
+              {/* Label */}
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 whitespace-nowrap">
+                <span className="text-xs font-medium text-foreground bg-card/80 backdrop-blur-sm px-2 py-1 rounded-lg border border-border/50 shadow-sm group-hover:border-primary/30 transition-colors">
+                  {service.title}
+                </span>
+              </div>
+            </div>
+          </Link>
+        );
+      })}
+      
+      {/* Decorative particles */}
+      {[...Array(12)].map((_, i) => {
+        const angle = (i * 30 * Math.PI) / 180;
+        const radius = 35 + Math.random() * 15;
+        return (
+          <div
+            key={i}
+            className="absolute w-1 h-1 rounded-full bg-primary/40 animate-pulse"
+            style={{
+              left: `${50 + radius * Math.cos(angle)}%`,
+              top: `${50 + radius * Math.sin(angle)}%`,
+              animationDelay: `${i * 0.2}s`,
+            }}
+          />
+        );
+      })}
+    </div>
   );
 };
 
