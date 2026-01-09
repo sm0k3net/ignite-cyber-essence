@@ -5,6 +5,7 @@ import HeroSection from "@/components/HeroSection";
 import ScrollReveal from "@/components/ScrollReveal";
 import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import YandexMap from "@/components/YandexMap";
 import contactsBg from "@/assets/contacts-bg.jpg";
 
 const contactInfo = [
@@ -156,6 +157,26 @@ const Contacts = () => {
               </div>
             </ScrollReveal>
           </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-gradient-to-b from-card/30 to-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-10">
+              <h2 className="font-display text-3xl font-bold text-foreground mb-4">
+                Наш офис на карте
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Мы находимся в Минске, недалеко от станции метро "Восток"
+              </p>
+            </div>
+            
+            <div className="max-w-5xl mx-auto">
+              <YandexMap className="h-[450px] rounded-2xl shadow-2xl shadow-primary/10" />
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </Layout>
