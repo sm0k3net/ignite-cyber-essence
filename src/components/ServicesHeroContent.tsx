@@ -41,7 +41,7 @@ const ServicesHeroContent = ({ className }: ServicesHeroContentProps) => {
           <p className="text-muted-foreground text-sm">Типов услуг</p>
         </div>
         <div className="text-center">
-          <div className="text-3xl font-bold text-primary">300+</div>
+          <div className="text-3xl font-bold text-primary">20+</div>
           <p className="text-muted-foreground text-sm">Проектов</p>
         </div>
         <div className="text-center">
