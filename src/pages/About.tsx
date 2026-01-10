@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import HeroSection from "@/components/HeroSection";
 import CTASection from "@/components/CTASection";
 import ScrollReveal from "@/components/ScrollReveal";
+import InteractiveGlobe from "@/components/InteractiveGlobe";
 import aboutBg from "@/assets/about-bg.jpg";
 
 const values = [
@@ -252,39 +253,9 @@ const About = () => {
             </div>
           </ScrollReveal>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { 
-                region: "Ближний Восток", 
-                country: "Катар",
-                project: "Пентест мобильных приложений и API для государственного заказчика",
-                icon: <Flag className="h-6 w-6" />
-              },
-              { 
-                region: "Северная Америка", 
-                country: "США",
-                project: "Предаудит и подготовка документации по ISO 27001",
-                icon: <FileCheck className="h-6 w-6" />
-              },
-              { 
-                region: "Восточная Европа", 
-                country: "Беларусь",
-                project: "Комплексный пентест для банковского сектора и крупных организаций",
-                icon: <Building2 className="h-6 w-6" />
-              },
-            ].map((item, index) => (
-              <ScrollReveal key={index} delay={index * 0.15}>
-                <div className="p-8 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                    {item.icon}
-                  </div>
-                  <div className="text-sm text-primary font-medium mb-1">{item.region}</div>
-                  <h4 className="font-display text-xl font-semibold text-foreground mb-3">{item.country}</h4>
-                  <p className="text-muted-foreground">{item.project}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrollReveal delay={0.2}>
+            <InteractiveGlobe />
+          </ScrollReveal>
         </div>
       </section>
 
