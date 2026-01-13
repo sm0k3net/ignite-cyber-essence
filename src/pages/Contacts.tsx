@@ -148,10 +148,12 @@ const Contacts = () => {
                     <div className="flex items-start gap-3">
                       <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
                       <div>
-                        <p className="font-medium text-foreground">Офис</p>
-                        <p>220114 г. Минск, проспект Независимости, 169</p>
                         <p className="font-medium text-foreground">Юридический адрес</p>
                         <p>220114, Республика Беларусь г. Минск Первомайский район ул. Макаенка 12Г пом. 257</p>
+                      </div>
+                    </div>
+                      <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+                      <div>
                         <p className="font-medium text-foreground">Офис</p>
                         <p>220114 г. Минск, проспект Независимости, 169</p>
                       </div>
