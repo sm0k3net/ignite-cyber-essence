@@ -155,6 +155,14 @@ const Contacts = () => {
                       </div>
                     </div>
                   </div>
+                  <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+                      <div>
+                        <p className="font-medium text-foreground">Офис</p>
+                        <p>220114 г. Минск, проспект Независимости, 169</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
