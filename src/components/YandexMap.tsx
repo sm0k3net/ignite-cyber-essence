@@ -20,7 +20,7 @@ const YandexMap = ({ className = "" }: YandexMapProps) => {
         if (mapRef.current && !isLoaded) {
           // @ts-ignore
           const map = new window.ymaps.Map(mapRef.current, {
-            center: [53.946549, 27.688115], // Coordinates for проспект Независимости, 169
+            center: [53.944145, 27.665964], // Coordinates for проспект Независимости, 169
             zoom: 16,
             controls: ["zoomControl", "fullscreenControl"],
           });
