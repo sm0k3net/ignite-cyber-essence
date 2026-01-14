@@ -1,15 +1,11 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#14b8a6" />
-      <stop offset="100%" stop-color="#0d9488" />
+    <linearGradient id="hexGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0284c7" />
     </linearGradient>
-    <linearGradient id="innerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.15" />
-      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.12" />
-    </linearGradient>
-    <filter id="faviconGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
       <feMerge>
         <feMergeNode in="coloredBlur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -17,42 +13,53 @@
     </filter>
   </defs>
   
-  <!-- Outer circle with gradient stroke -->
-  <circle cx="32" cy="32" r="30" fill="url(#innerGradient)" stroke="url(#circleGradient)" stroke-width="2.5" />
+  <!-- Outer hexagon -->
+  <polygon 
+    points="32,2 58,17 58,47 32,62 6,47 6,17" 
+    fill="none" 
+    stroke="url(#hexGradient)" 
+    stroke-width="2.5"
+    filter="url(#glow)"
+  />
   
-  <!-- Inner decorative circle -->
-  <circle cx="32" cy="32" r="25" stroke="#14b8a6" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.3" />
+  <!-- Middle hexagon -->
+  <polygon 
+    points="32,10 50,21 50,43 32,54 14,43 14,21" 
+    fill="none" 
+    stroke="url(#hexGradient)" 
+    stroke-width="2"
+    opacity="0.8"
+  />
   
-  <!-- Terminal bracket > -->
-  <g filter="url(#faviconGlow)">
-    <path d="M18 18L32 32L18 46" stroke="#14b8a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <!-- Inner hexagon -->
+  <polygon 
+    points="32,18 42,24 42,40 32,46 22,40 22,24" 
+    fill="none" 
+    stroke="url(#hexGradient)" 
+    stroke-width="2"
+    opacity="0.6"
+  />
+  
+  <!-- Center hexagon (filled) -->
+  <polygon 
+    points="32,26 37,29 37,35 32,38 27,35 27,29" 
+    fill="url(#hexGradient)"
+    opacity="0.9"
+  />
+  
+  <!-- Connecting lines from center to outer -->
+  <g stroke="url(#hexGradient)" stroke-width="1.5" opacity="0.7">
+    <!-- Top -->
+    <line x1="32" y1="18" x2="32" y2="10"/>
+    <!-- Top right -->
+    <line x1="42" y1="24" x2="50" y2="21"/>
+    <!-- Bottom right -->
+    <line x1="42" y1="40" x2="50" y2="43"/>
+    <!-- Bottom -->
+    <line x1="32" y1="46" x2="32" y2="54"/>
+    <!-- Bottom left -->
+    <line x1="22" y1="40" x2="14" y2="43"/>
+    <!-- Top left -->
+    <line x1="22" y1="24" x2="14" y2="21"/>
   </g>
-  
-  <!-- Target/crosshair element -->
-  <g filter="url(#faviconGlow)">
-    <circle cx="42" cy="26" r="9" stroke="#14b8a6" stroke-width="1.5" fill="none" opacity="0.5" />
-    <circle cx="42" cy="26" r="5" stroke="#14b8a6" stroke-width="1.5" fill="none" />
-    <circle cx="42" cy="26" r="2.5" fill="#ef4444" />
-    
-    <!-- Crosshair lines -->
-    <line x1="42" y1="14" x2="42" y2="19" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" />
-    <line x1="42" y1="33" x2="42" y2="38" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" />
-    <line x1="30" y1="26" x2="35" y2="26" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" />
-    <line x1="49" y1="26" x2="54" y2="26" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" />
-  </g>
-  
-  <!-- Blinking cursor -->
-  <rect x="34" y="42" width="12" height="3" rx="1.5" fill="#14b8a6" />
-  
-  <!-- Circuit nodes -->
-  <circle cx="5" cy="32" r="1.5" fill="#14b8a6" opacity="0.4" />
-  <circle cx="59" cy="32" r="1.5" fill="#14b8a6" opacity="0.4" />
-  <circle cx="32" cy="5" r="1.5" fill="#14b8a6" opacity="0.4" />
-  <circle cx="32" cy="59" r="1.5" fill="#14b8a6" opacity="0.4" />
-  
-  <!-- Corner accents -->
-  <circle cx="11" cy="11" r="2" fill="#14b8a6" opacity="0.4" />
-  <circle cx="53" cy="11" r="2" fill="#14b8a6" opacity="0.4" />
-  <circle cx="11" cy="53" r="2" fill="#0d9488" opacity="0.4" />
-  <circle cx="53" cy="53" r="2" fill="#0d9488" opacity="0.4" />
 </svg>
