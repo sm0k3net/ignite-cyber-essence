@@ -5,7 +5,6 @@ import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 import CTASection from "@/components/CTASection";
 import ScrollReveal from "@/components/ScrollReveal";
-import AnimatedCounter from "@/components/AnimatedCounter";
 
 const caseStudies = [
   {
@@ -70,13 +69,6 @@ const caseStudies = [
   },
 ];
 
-const stats = [
-  { value: 20, suffix: "+", label: "Успешных проектов" },
-  { value: 98, suffix: "%", label: "Клиентов рекомендуют" },
-  { value: 10, suffix: "", label: "Экспертов в команде" },
-  { value: 100, suffix: "%", label: "Конфиденциальность" },
-];
-
 const Portfolio = () => {
   return (
     <Layout>
@@ -88,27 +80,6 @@ const Portfolio = () => {
             title="Кейсы и примеры работ"
             description="Ознакомьтесь с примерами наших проектов в области кибербезопасности. Все данные анонимизированы для защиты конфиденциальности клиентов."
           />
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="pb-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
-              <ScrollReveal key={index} delay={index * 0.1}>
-                <div className="p-6 rounded-2xl bg-card border border-border/50 text-center hover:border-primary/30 hover:shadow-card transition-all duration-300">
-                  <AnimatedCounter 
-                    end={stat.value}
-                    suffix={stat.suffix}
-                    delay={index * 150}
-                    className="font-display text-3xl md:text-4xl font-bold text-primary mb-2"
-                  />
-                  <p className="text-muted-foreground text-sm">{stat.label}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
         </div>
       </section>
 
