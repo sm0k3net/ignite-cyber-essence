@@ -1,4 +1,4 @@
-import { Shield, Award, Users, Target, CheckCircle, Briefcase, GraduationCap, Globe, Building2, Flag, FileCheck, Handshake, TrendingUp, Calendar, MapPin, Star, Zap } from "lucide-react";
+import { Shield, Award, Users, Target, CheckCircle, Briefcase, GraduationCap, Globe, Building2, Handshake, TrendingUp, Calendar, MapPin, Star } from "lucide-react";
 import Layout from "@/components/Layout";
 import HeroSection from "@/components/HeroSection";
 import CTASection from "@/components/CTASection";
@@ -22,86 +22,55 @@ const certifications = [
 const milestones = [
   { 
     year: "2024", 
-    quarter: "Q4 (ноябрь)",
-    title: "Основание компании", 
-    description: "Создание ООО «Сайберити» и бренда Exploit.By в конце ноября. Формирование команды экспертов по кибербезопасности.",
-    icon: <Building2 className="h-5 w-5" />,
-    highlight: true
-  },
-  { 
-    year: "2024", 
-    quarter: "Q4 (декабрь)",
-    title: "Подготовка инфраструктуры", 
-    description: "Настройка рабочих процессов, развёртывание инфраструктуры, разработка сайта и подготовка к активной работе.",
-    icon: <Handshake className="h-5 w-5" />,
-    highlight: false
-  },
-  { 
-    year: "2024", 
     quarter: "Q4",
-    title: "Первый контракт", 
-    description: "Заключение первого долгосрочного контракта. Начало сотрудничества, которое продолжается по сей день — уже второй год работаем с этим клиентом.",
-    icon: <TrendingUp className="h-5 w-5" />,
-    highlight: false
-  },
-  { 
-    year: "2025", 
-    quarter: "Q1-Q2",
-    title: "Выход на международные рынки", 
-    description: "Расширение географии присутствия: США и арабские страны. Начало работы с международными клиентами и государственными заказчиками.",
-    icon: <Globe className="h-5 w-5" />,
+    title: "Основание компании", 
+    description: "Создание ООО «Сайберити» и бренда Exploit.By. Формирование команды экспертов, настройка рабочих процессов, развёртывание инфраструктуры и разработка сайта.",
+    icon: <Building2 className="h-5 w-5" />,
     highlight: true
   },
   { 
     year: "2025", 
-    quarter: "Q2",
-    title: "Проект для Катара", 
-    description: "Успешное выполнение проекта для государственного заказчика из Катара: комплексный пентест мобильных приложений и API.",
-    icon: <Flag className="h-5 w-5" />,
-    highlight: true,
-    badge: "Гос. заказчик"
-  },
-  { 
-    year: "2025", 
-    quarter: "Q2",
-    title: "Комплексный проект для банка", 
-    description: "Для белорусского банка проведён масштабный проект: пентест внешнего периметра, внутренней инфраструктуры и социальная инженерия.",
-    icon: <Building2 className="h-5 w-5" />,
+    quarter: "Q1",
+    title: "Первые проекты", 
+    description: "Выполнение первых проектов: комплексный пентест для белорусского банка, а также ряд проектов для клиентов из других стран.",
+    icon: <TrendingUp className="h-5 w-5" />,
     highlight: true,
     badge: "Банковский сектор"
   },
   { 
     year: "2025", 
-    quarter: "Q2-Q3",
-    title: "Подготовка к ISO 27001", 
-    description: "Для американской компании успешно проведён предаудит и подготовлена полная документация для соответствия стандарту ISO 27001.",
-    icon: <FileCheck className="h-5 w-5" />,
-    highlight: false,
-    badge: "США"
+    quarter: "Q2",
+    title: "Расширение команды", 
+    description: "Активный найм специалистов — усиление экспертизы по ключевым направлениям кибербезопасности для работы с растущим портфелем клиентов.",
+    icon: <Users className="h-5 w-5" />,
+    highlight: false
   },
   { 
     year: "2025", 
     quarter: "Q3",
-    title: "Стратегические партнёрства", 
-    description: "Заключение долгосрочных контрактов с двумя крупнейшими белорусскими организациями. Укрепление позиций на рынке.",
-    icon: <Star className="h-5 w-5" />,
+    title: "Партнёрства и кибер учения", 
+    description: "Заключение партнёрских соглашений с несколькими белорусскими ИТ-компаниями. Участие в кибер учениях — отработка практических навыков реагирования на инциденты.",
+    icon: <Handshake className="h-5 w-5" />,
     highlight: true
   },
   { 
     year: "2025", 
-    quarter: "Q3-Q4",
-    title: "Кибер учения и расследования", 
-    description: "Участие в кибер учениях. Помощь в расследовании кибер инцидентов для одного из предприятий. Развитие экспертизы в области incident response.",
-    icon: <Zap className="h-5 w-5" />,
-    highlight: false
+    quarter: "Q4",
+    title: "Крупные долгосрочные контракты", 
+    description: "Подписание долгосрочных договоров с крупными национальными организациями: телеком-оператором и региональным государственным органом. Проведение тренингов по стандарту OWASP по кибербезопасности для нескольких организаций.",
+    icon: <Star className="h-5 w-5" />,
+    highlight: true,
+    badge: "Гос. сектор"
   },
-];
-
-const achievements = [
-  { value: "20+", label: "Проектов", description: "успешно выполнено" },
-  { value: "5+", label: "Стран", description: "география клиентов" },
-  { value: "10", label: "Экспертов", description: "в команде" },
-  { value: "100%", label: "Клиентов", description: "рекомендуют нас" },
+  { 
+    year: "2026", 
+    quarter: "Q1",
+    title: "Вступление в ПВТ и работа со студентами", 
+    description: "Подача заявки на резидентство в Парке высоких технологий (ПВТ). Начало сотрудничества с белорусским университетом: студенты проходят производственную практику в компании.",
+    icon: <GraduationCap className="h-5 w-5" />,
+    highlight: true,
+    badge: "ПВТ"
+  },
 ];
 
 const About = () => {
@@ -152,23 +121,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Achievements Stats */}
-      <section className="py-16 bg-primary/5 border-y border-border/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {achievements.map((stat, index) => (
-              <ScrollReveal key={index} delay={index * 0.1}>
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-display font-bold text-primary mb-2">{stat.value}</div>
-                  <div className="text-lg font-semibold text-foreground mb-1">{stat.label}</div>
-                  <div className="text-sm text-muted-foreground">{stat.description}</div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Timeline */}
       <section className="py-24 bg-card/50 overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -178,7 +130,7 @@ const About = () => {
                 <Calendar className="h-4 w-4" />
                 История развития
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">Наш путь: 2024–2025</h2>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">Наш путь: 2024–2026</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">От основания до международного признания — история нашего роста и достижений</p>
             </div>
           </ScrollReveal>
