@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
-import StatsSection from "@/components/StatsSection";
 import CTASection from "@/components/CTASection";
 import ClientsSection from "@/components/ClientsSection";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -142,7 +141,6 @@ const Index = () => {
       </section>
 
       {/* Stats */}
-      <StatsSection />
 
       {/* Services */}
       <section className="py-20 lg:py-28">
