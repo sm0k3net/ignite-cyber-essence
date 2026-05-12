@@ -8,6 +8,7 @@ import LoadingScreen from "./components/LoadingScreen";
 import Index from "./pages/Index";
 import Services from "./pages/Services";
 import Pentest from "./pages/Pentest";
+import PentestQuestionnaire from "./pages/PentestQuestionnaire";
 import WebPentest from "./pages/pentest/WebPentest";
 import ApiPentest from "./pages/pentest/ApiPentest";
 import MobilePentest from "./pages/pentest/MobilePentest";
@@ -48,6 +49,7 @@ const App = () => {
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
           <Route path="/pentest" element={<Pentest />} />
+          <Route path="/pentest/questionnaire" element={<PentestQuestionnaire />} />
           <Route path="/pentest/web" element={<WebPentest />} />
           <Route path="/pentest/api" element={<ApiPentest />} />
           <Route path="/pentest/mobile" element={<MobilePentest />} />
