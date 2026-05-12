@@ -7,6 +7,7 @@ import Logo from "./Logo";
 const navigation = [
   { name: "Главная", href: "/" },
   { name: "Услуги", href: "/services" },
+  { name: "Статьи", href: "/articles" },
   { name: "О компании", href: "/about" },
   { name: "Портфолио", href: "/portfolio" },
   { name: "Контакты", href: "/contacts" },
@@ -15,6 +16,7 @@ const navigation = [
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const isActive = (href: string) => (href === "/" ? location.pathname === "/" : location.pathname === href || location.pathname.startsWith(`${href}/`));
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border/40 shadow-sm">
@@ -34,7 +36,7 @@ const Header = () => {
                 key={item.name}
                 to={item.href}
                 className={`px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-                  location.pathname === item.href
+                  isActive(item.href)
                     ? "text-primary bg-primary/10 shadow-sm"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
                 }`}
@@ -70,7 +72,7 @@ const Header = () => {
                   to={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
-                    location.pathname === item.href
+                    isActive(item.href)
                       ? "text-primary bg-primary/10"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}

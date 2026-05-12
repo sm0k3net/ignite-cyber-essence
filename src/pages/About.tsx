@@ -202,6 +202,10 @@ const About = () => {
                 География проектов
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">Международный опыт</h2>
+              <p className="text-muted-foreground max-w-3xl mx-auto">
+                Работаем с проектами в Беларуси, США и на Ближнем Востоке. Для каждого engagement учитываем отраслевой контекст,
+                ограничения production-среды и требования внутренних команд заказчика.
+              </p>
             </div>
           </ScrollReveal>
           

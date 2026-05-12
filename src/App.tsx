@@ -20,6 +20,8 @@ import Audit from "./pages/Audit";
 import VulnerabilityScan from "./pages/VulnerabilityScan";
 import SocialEngineering from "./pages/SocialEngineering";
 import About from "./pages/About";
+import Articles from "./pages/Articles";
+import ArticleDetail from "./pages/ArticleDetail";
 import Portfolio from "./pages/Portfolio";
 import Contacts from "./pages/Contacts";
 import NotFound from "./pages/NotFound";
@@ -61,6 +63,8 @@ const App = () => {
           <Route path="/vulnerability-scan" element={<VulnerabilityScan />} />
           <Route path="/social-engineering" element={<SocialEngineering />} />
           <Route path="/about" element={<About />} />
+          <Route path="/articles" element={<Articles />} />
+          <Route path="/articles/:slug" element={<ArticleDetail />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contacts" element={<Contacts />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
