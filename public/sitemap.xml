@@ -127,6 +127,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://exploit.by/articles/what-is-owasp-top-10-and-how-it-changed</loc>
+    <lastmod>2026-05-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://exploit.by/articles/owasp-zap-pentest-tool</loc>
+    <lastmod>2026-05-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://exploit.by/articles/penetration-testing-scenarios</loc>
+    <lastmod>2026-05-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://exploit.by/contacts</loc>
     <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
