@@ -1,0 +1,32 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" rx="32" fill="#07111F"/>
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="url(#bg)" stroke="rgba(74, 222, 128, 0.08)"/>
+  <g opacity="0.18">
+    <path d="M0 120H1200" stroke="#34D399"/>
+    <path d="M0 240H1200" stroke="#34D399"/>
+    <path d="M0 360H1200" stroke="#34D399"/>
+    <path d="M0 480H1200" stroke="#34D399"/>
+    <path d="M200 0V630" stroke="#34D399"/>
+    <path d="M400 0V630" stroke="#34D399"/>
+    <path d="M600 0V630" stroke="#34D399"/>
+    <path d="M800 0V630" stroke="#34D399"/>
+    <path d="M1000 0V630" stroke="#34D399"/>
+  </g>
+  <circle cx="930" cy="170" r="130" fill="#14B8A6" fill-opacity="0.18"/>
+  <circle cx="1050" cy="470" r="180" fill="#22C55E" fill-opacity="0.12"/>
+  <circle cx="180" cy="520" r="150" fill="#0EA5E9" fill-opacity="0.09"/>
+  <rect x="96" y="104" width="128" height="128" rx="28" fill="#0F766E" fill-opacity="0.18" stroke="#5EEAD4" stroke-opacity="0.35"/>
+  <path d="M159.999 136L198 150.5V181C198 214.6 172.5 234.5 159.999 240C147.499 234.5 122 214.6 122 181V150.5L159.999 136Z" fill="#5EEAD4"/>
+  <path d="M149 187L157.5 195.5L175 176" stroke="#042F2E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="310" fill="#E2FDF7" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700">Exploit.By</text>
+  <text x="96" y="382" fill="#A7F3D0" font-family="Arial, Helvetica, sans-serif" font-size="30">Кибербезопасность, пентест и аудит безопасности</text>
+  <text x="96" y="440" fill="#C8FAF0" font-family="Arial, Helvetica, sans-serif" font-size="24">Web • API • Mobile • Network • Red Team • Security Audit</text>
+  <rect x="96" y="488" width="324" height="48" rx="24" fill="#0F766E" fill-opacity="0.22" stroke="#5EEAD4" stroke-opacity="0.35"/>
+  <text x="122" y="519" fill="#ECFDF5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">https://exploit.by</text>
+  <defs>
+    <linearGradient id="bg" x1="96" y1="48" x2="1068" y2="582" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08131F"/>
+      <stop offset="1" stop-color="#0B1F2E"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoadingScreen from "./components/LoadingScreen";
+import SeoManager from "./components/SeoManager";
 import Index from "./pages/Index";
 import Services from "./pages/Services";
 import Pentest from "./pages/Pentest";
@@ -47,6 +48,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <SeoManager />
           <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
