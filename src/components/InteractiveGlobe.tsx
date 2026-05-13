@@ -281,24 +281,20 @@ const InteractiveGlobe = () => {
         svg.transition().duration(900).ease(d3.easeCubicInOut).call(zoomBehavior.transform, t);
       };
 
-      // Initial state — fit all 3 highlighted countries without showing the full-world oval
-      updateHighlightRef.current(112);
-      if (!destroyed) setMapReady(true);
-
+      // Fixed initial view: centre on the midpoint of all 3 country centroids at a
+      // scale that shows USA → Belarus → Qatar comfortably (matches design reference).
       const pts = Object.values(centroids) as [number, number][];
       if (pts.length >= 1) {
         const xs = pts.map((p) => p[0]);
         const ys = pts.map((p) => p[1]);
         const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
         const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-        const spanX = Math.max(...xs) - Math.min(...xs);
-        const spanY = Math.max(...ys) - Math.min(...ys);
-        // Fit to the bounding box with padding, but clamp so we never show the oval
-        const fitScale = Math.min(W / (spanX * 2.4), H / (spanY * 2.4));
-        const scale = Math.min(Math.max(fitScale, 1.2), 2.5);
-        const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(scale).translate(-cx, -cy);
-        setTimeout(() => svg.transition().duration(700).ease(d3.easeCubicInOut).call(zoomBehavior.transform, t), 300);
+        const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(1.7).translate(-cx, -cy);
+        setTimeout(() => {
+          svg.transition().duration(700).ease(d3.easeCubicInOut).call(zoomBehavior.transform, t);
+        }, 300);
       }
+      if (!destroyed) setMapReady(true);
     };
 
     init();
