@@ -78,6 +78,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { to: "/about", label: "О компании" },
+                { to: "/partnership", label: "Партнерство" },
                 { to: "/services", label: "Все услуги" },
                 { to: "/portfolio", label: "Портфолио" },
                 { to: "/contacts", label: "Контакты" },

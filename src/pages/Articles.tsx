@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Clock3, Newspaper, Shield } from "lucide-react";
+import { ArrowRight, BookOpen, Clock3, Newspaper, Shield, Sparkles, Users2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
@@ -18,8 +18,40 @@ const Articles = () => {
           <SectionHeading
             badge="Статьи"
             title="Практические материалы по кибербезопасности"
-            description="Пишем о пентесте, безопасной разработке, социальной инженерии и зрелых процессах ИБ без поверхностных советов и маркетингового шума."
+            description="Пишем о пентесте, безопасной разработке, социальной инженерии и зрелых процессах ИБ без поверхностных советов. Каждый материал — это структурированный разбор с ключевыми выводами, чек-листом и практическими рекомендациями для бизнеса и инженерных команд."
           />
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                icon: Sparkles,
+                title: "Структурированные разборы",
+                text: "В каждой статье есть выводы, секции по теме, FAQ и прикладной чек-лист, который можно использовать в работе команды.",
+              },
+              {
+                icon: Users2,
+                title: "Для бизнеса и инженеров",
+                text: "Материалы полезны CISO, CTO, product owners, архитекторам, AppSec и delivery-командам.",
+              },
+              {
+                icon: Shield,
+                title: "С фокусом на риск",
+                text: "Разбираем не только классы уязвимостей, но и последствия эксплуатации, процессы и контрольные точки.",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div key={item.title} className="rounded-[28px] border border-border/50 bg-card/70 p-5 shadow-card backdrop-blur-sm">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -66,6 +98,13 @@ const Articles = () => {
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </Button>
+                    </div>
+                    <div className="mt-6 grid gap-2 sm:grid-cols-2">
+                      {featuredArticle.keyTakeaways.slice(0, 4).map((takeaway) => (
+                        <div key={takeaway} className="rounded-2xl border border-border/50 bg-background/60 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                          {takeaway}
+                        </div>
+                      ))}
                     </div>
                     <p className="mt-5 text-xs text-muted-foreground">
                       Изображение: 
@@ -130,6 +169,13 @@ const Articles = () => {
                     </div>
                     <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{article.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {article.audience.slice(0, 2).map((item) => (
+                        <span key={item} className="rounded-full border border-border/50 bg-background/70 px-3 py-1 text-xs text-muted-foreground">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                     <div className="mt-6 flex items-center justify-between gap-3">
                       <Button variant="outline" className="gap-2" asChild>
                         <Link to={`/articles/${article.slug}`}>

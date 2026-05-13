@@ -81,6 +81,11 @@ const routeSeo = (pathname: string): SeoConfig => {
       description: "Exploit.By — бренд ООО Сайберити. Команда специалистов по кибербезопасности с проектами в Беларуси, США и на Ближнем Востоке.",
       canonicalPath: "/about",
     },
+    "/partnership": {
+      title: "Партнерство и white-label кибербезопасность для компаний",
+      description: "Партнерские модели Exploit.By: white-label delivery, offensive security outsourcing, presales support и выполнение проектов по пентесту, scanning, OSINT, форензике и социальной инженерии.",
+      canonicalPath: "/partnership",
+    },
     "/portfolio": {
       title: "Портфолио проектов по кибербезопасности и пентесту",
       description: "Примеры проектов по пентесту, аудиту безопасности и Red Team для банков, телеком-компаний, госсектора и IT-бизнеса.",

@@ -6,6 +6,19 @@ import CTASection from "@/components/CTASection";
 import { Button } from "@/components/ui/button";
 import { articles, getArticleBySlug } from "@/data/articles";
 
+const createSectionId = (title: string | undefined, index: number) => {
+  if (!title) {
+    return `section-${index}`;
+  }
+
+  const normalized = title
+    .toLowerCase()
+    .replace(/[^a-zа-яё0-9]+/gi, "-")
+    .replace(/^-+|-+$/g, "");
+
+  return normalized || `section-${index}`;
+};
+
 const ArticleDetail = () => {
   const { slug } = useParams();
 
@@ -20,6 +33,9 @@ const ArticleDetail = () => {
   }
 
   const related = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+  const titledSections = article.sections
+    .map((section, index) => ({ ...section, id: createSectionId(section.title, index), index }))
+    .filter((section) => section.title);
 
   return (
     <Layout>
@@ -80,30 +96,95 @@ const ArticleDetail = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
             <ScrollReveal>
-              <div className="rounded-[32px] border border-border/50 bg-card/70 p-6 shadow-card backdrop-blur-sm sm:p-8 lg:p-10">
-                <div className="prose prose-invert max-w-none">
-                  {article.sections.map((section, index) => (
-                    <section key={`${article.slug}-${index}`} className={index > 0 ? "mt-10" : ""}>
-                      {section.title && (
-                        <h2 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">{section.title}</h2>
-                      )}
-                      {section.paragraphs?.map((paragraph) => (
-                        <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-8 text-muted-foreground">
-                          {paragraph}
-                        </p>
+              <div className="space-y-8">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="rounded-[28px] border border-border/50 bg-card/70 p-6 shadow-card backdrop-blur-sm">
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Ключевые выводы</p>
+                    <div className="mt-4 space-y-3">
+                      {article.keyTakeaways.map((item) => (
+                        <div key={item} className="rounded-2xl border border-border/50 bg-background/60 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+                          {item}
+                        </div>
                       ))}
-                      {section.bullets && (
-                        <ul className="mt-5 space-y-3">
-                          {section.bullets.map((bullet) => (
-                            <li key={bullet.slice(0, 40)} className="flex gap-3 text-base leading-7 text-muted-foreground">
-                              <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
-                              <span>{bullet}</span>
-                            </li>
+                    </div>
+                  </div>
+
+                  <div className="rounded-[28px] border border-border/50 bg-card/70 p-6 shadow-card backdrop-blur-sm">
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Кому полезно</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {article.audience.map((item) => (
+                        <span key={item} className="rounded-full border border-border/50 bg-background/70 px-3 py-1.5 text-sm text-muted-foreground">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/8 p-4 text-sm leading-relaxed text-muted-foreground">
+                      В конце статьи — {article.checklistTitle.toLowerCase()} и ответы на частые вопросы по теме.
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-[32px] border border-border/50 bg-card/70 p-6 shadow-card backdrop-blur-sm sm:p-8 lg:p-10">
+                  <div className="prose prose-invert max-w-none">
+                    {article.sections.map((section, index) => {
+                      const sectionId = createSectionId(section.title, index);
+
+                      return (
+                        <section id={sectionId} key={`${article.slug}-${index}`} className={index > 0 ? "mt-10 scroll-mt-28" : "scroll-mt-28"}>
+                          {section.title && (
+                            <h2 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">{section.title}</h2>
+                          )}
+                          {section.summary && <p className="mt-3 text-base font-medium leading-7 text-foreground/80">{section.summary}</p>}
+                          {section.paragraphs?.map((paragraph) => (
+                            <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-8 text-muted-foreground">
+                              {paragraph}
+                            </p>
                           ))}
-                        </ul>
-                      )}
-                    </section>
-                  ))}
+                          {section.bullets && (
+                            <ul className="mt-5 space-y-3">
+                              {section.bullets.map((bullet) => (
+                                <li key={bullet.slice(0, 40)} className="flex gap-3 text-base leading-7 text-muted-foreground">
+                                  <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {section.callout && (
+                            <div className="mt-5 rounded-2xl border border-primary/15 bg-primary/8 px-5 py-4 text-sm leading-relaxed text-foreground/85">
+                              {section.callout}
+                            </div>
+                          )}
+                        </section>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="rounded-[32px] border border-border/50 bg-card/70 p-6 shadow-card backdrop-blur-sm sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Практический блок</p>
+                  <h2 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl">{article.checklistTitle}</h2>
+                  <div className="mt-6 space-y-3">
+                    {article.checklist.map((item) => (
+                      <div key={item} className="flex gap-3 rounded-2xl border border-border/50 bg-background/60 px-4 py-4 text-sm leading-relaxed text-muted-foreground">
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-[32px] border border-border/50 bg-card/70 p-6 shadow-card backdrop-blur-sm sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">FAQ</p>
+                  <h2 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl">Частые вопросы</h2>
+                  <div className="mt-6 space-y-4">
+                    {article.faq.map((item) => (
+                      <div key={item.question} className="rounded-2xl border border-border/50 bg-background/60 p-5">
+                        <h3 className="font-display text-lg font-semibold text-foreground">{item.question}</h3>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.answer}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
@@ -112,13 +193,20 @@ const ArticleDetail = () => {
               <aside className="h-fit rounded-[28px] border border-border/50 bg-card/70 p-5 shadow-card backdrop-blur-sm lg:sticky lg:top-28">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">В этой статье</p>
                 <div className="mt-4 space-y-3">
-                  {article.sections
-                    .filter((section) => section.title)
-                    .map((section) => (
-                      <div key={section.title} className="rounded-2xl border border-border/50 bg-background/60 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-                        {section.title}
-                      </div>
-                    ))}
+                  {titledSections.map((section) => (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      className="block rounded-2xl border border-border/50 bg-background/60 px-4 py-3 text-sm leading-relaxed text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+                    >
+                      {section.title}
+                    </a>
+                  ))}
+                </div>
+
+                <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/8 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Быстрый вывод</p>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{article.keyTakeaways[0]}</p>
                 </div>
               </aside>
             </ScrollReveal>

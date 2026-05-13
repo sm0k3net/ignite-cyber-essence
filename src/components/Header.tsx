@@ -7,6 +7,7 @@ import Logo from "./Logo";
 const navigation = [
   { name: "Главная", href: "/" },
   { name: "Услуги", href: "/services" },
+  { name: "Партнерство", href: "/partnership" },
   { name: "Статьи", href: "/articles" },
   { name: "О компании", href: "/about" },
   { name: "Портфолио", href: "/portfolio" },
@@ -35,7 +36,7 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`px-3 py-2.5 text-[13px] font-medium rounded-lg transition-all duration-200 xl:px-4 xl:text-sm ${
                   isActive(item.href)
                     ? "text-primary bg-primary/10 shadow-sm"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/80"

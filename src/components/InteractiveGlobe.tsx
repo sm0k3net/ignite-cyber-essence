@@ -7,86 +7,110 @@ interface GlobeLocation {
   country: string;
   project: string;
   summary: string;
+  formats: string[];
   icon: React.ReactNode;
   x: number;
   y: number;
+  labelAlign?: "left" | "right";
 }
 
 const locations: GlobeLocation[] = [
-  {
-    id: "belarus",
-    region: "Восточная Европа",
-    country: "Беларусь",
-    project: "Комплексные проекты для банковского и корпоративного сектора",
-    summary: "Пентест веба, внутренней инфраструктуры и сценарии социальной инженерии.",
-    icon: <Building2 className="h-4 w-4" />,
-    x: 540,
-    y: 150,
-  },
   {
     id: "usa",
     region: "Северная Америка",
     country: "США",
     project: "Подготовка к ISO 27001 и оценка зрелости процессов ИБ",
-    summary: "Работа с документацией, контрольными мерами и техническими рисками перед аудитом.",
+    summary: "Работа с документацией, контрольными мерами и техническими рисками перед аудитом и трансформацией процессов.",
+    formats: ["Governance", "Audit readiness", "Process maturity"],
     icon: <FileCheck className="h-4 w-4" />,
-    x: 220,
-    y: 165,
+    x: 228,
+    y: 178,
+    labelAlign: "right",
+  },
+  {
+    id: "belarus",
+    region: "Восточная Европа",
+    country: "Беларусь",
+    project: "Комплексные проекты для банковского и корпоративного сектора",
+    summary: "Пентест веба, внутренней инфраструктуры, AD и сценарии социальной инженерии с учётом production-ограничений.",
+    formats: ["Web", "Internal", "Social engineering"],
+    icon: <Building2 className="h-4 w-4" />,
+    x: 544,
+    y: 158,
+    labelAlign: "left",
   },
   {
     id: "qatar",
     region: "Ближний Восток",
     country: "Катар",
     project: "Пентест мобильных приложений и API для чувствительных сервисов",
-    summary: "Проверка мобильных клиентов, backend-логики и сценариев аутентификации.",
+    summary: "Проверка мобильных клиентов, backend-логики, сценариев аутентификации и устойчивости интеграций.",
+    formats: ["Mobile", "API", "Auth flows"],
     icon: <Flag className="h-4 w-4" />,
-    x: 585,
-    y: 215,
+    x: 604,
+    y: 228,
+    labelAlign: "left",
   },
 ];
 
-const contours = [
-  "M78 106c42-27 95-41 149-34 41 5 68 18 87 40 19 20 27 43 39 71 12 27 24 42 41 53 16 12 24 28 18 44-10 29-38 39-73 44-25 4-50 4-74 12-19 7-28 23-44 19-25-7-49-31-73-55-27-27-50-58-52-94-1-37 22-76 52-100z",
-  "M217 284c24-7 44-7 60 5 16 12 29 34 43 69 12 28 19 57 18 88-1 31-9 63-26 95-16 31-33 47-55 52-21 4-42-5-57-25-14-17-19-42-20-72-1-36 2-75 11-116 8-36 14-69 26-96z",
-  "M451 84c25-10 57-18 92-17 32 0 60 6 82 17 21 11 36 28 49 49 10 17 12 33 5 48-8 18-24 29-49 36-23 7-51 11-84 10-32 0-61-4-83-13-23-9-36-25-42-48-6-23 0-48 12-82 4-10 10-16 18-20z",
-  "M461 224c18-8 42-12 71-8 30 3 57 14 80 31 20 15 33 37 41 68 10 37 8 77-3 119-10 36-30 66-60 90-29 24-61 33-97 30-34-4-58-20-74-47-16-29-25-63-32-102-7-38-6-71 2-100 11-43 35-68 72-81z",
-  "M598 69c51-12 111-16 170-8 48 6 92 20 127 45 31 22 49 51 58 85 8 32 1 60-18 80-18 20-46 33-85 39-44 7-90 8-137 0-36-6-73-8-112-22-33-12-57-34-71-69-10-26-13-53-6-77 9-34 33-58 74-73z",
-  "M711 322c28-9 62-11 92-2 31 10 54 28 69 54 13 22 14 47 5 74-8 24-25 43-53 56-29 13-60 17-95 8-33-8-57-26-71-57-12-28-11-55 2-82 13-28 29-42 51-51z",
-  "M618 222c18-7 42-10 70-7 25 3 48 12 65 27 16 13 21 30 17 47-4 15-16 28-37 37-20 10-44 14-71 14-26-1-47-8-66-22-18-14-27-30-24-52 2-18 16-33 46-44z",
+const worldContours = [
+  "M118 144c18-29 54-53 101-67 58-17 112-17 149-6 31 10 57 29 73 54 9 15 11 34 2 50-11 20-34 29-64 35-22 4-42 10-59 24-14 11-22 28-39 36-26 13-58 11-88 0-38-13-71-38-89-74-10-20-15-37-13-52 1-1 1-1 1 0z",
+  "M258 251c20-10 42-9 59 2 18 12 31 35 41 63 13 39 17 80 10 121-5 31-17 58-34 81-15 19-34 26-53 21-19-5-34-22-43-45-11-27-12-63-7-103 5-38 13-74 27-105z",
+  "M420 113c14-15 34-24 57-27 25-3 48 4 62 18 12 11 15 25 11 38-4 15-18 24-40 29-26 5-47 13-57 27-11 15-11 33-18 48-8 20-26 29-52 29-23 0-41-7-51-21-10-13-10-31-1-52 12-28 37-46 89-89z",
+  "M476 232c27-21 59-29 94-25 33 4 60 19 79 42 21 25 31 56 31 94 0 42-12 79-36 111-24 31-57 48-93 48-40 0-74-16-97-44-24-30-36-70-34-115 1-47 18-84 56-111z",
+  "M528 116c32-29 74-49 128-58 62-11 129-6 185 14 44 16 74 40 89 73 13 28 10 55-10 79-22 28-58 43-106 46-54 4-103 9-138 27-31 16-47 42-74 55-23 11-56 13-85 5-29-8-53-25-68-49-17-29-22-63-14-99 9-40 32-70 93-93z",
+  "M686 332c17-13 39-22 64-24 31-3 60 5 79 23 18 18 25 42 22 67-3 24-16 46-38 61-25 17-56 24-87 18-28-5-49-20-60-43-11-23-10-48 0-70 4-9 11-22 20-32z",
+  "M814 382c20-10 43-12 63-5 19 7 31 21 35 40 3 16-1 31-14 43-14 14-33 22-56 24-24 2-44-3-58-16-13-11-19-27-16-44 3-20 18-34 46-42z",
+  "M211 95c13-11 31-18 48-18 17 0 29 6 34 16 6 11 2 24-11 35-14 11-31 17-46 15-16-1-28-8-31-19-3-10 0-20 6-29z",
+];
+
+const regionHighlights = [
+  {
+    icon: Radar,
+    title: "Фокус на реальном риске",
+    text: "Работаем не по абстрактному чек-листу, а по ролям, маршрутам данных и сценариям эксплуатации, которые действительно критичны для бизнеса.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Адаптация под среду",
+    text: "Учитываем ограничения production, требования регуляторов, внутренние процессы заказчика и формат взаимодействия с их командами.",
+  },
 ];
 
 const InteractiveGlobe = () => {
-  const [hoveredLocation, setHoveredLocation] = useState<string>(locations[0].id);
-  const activeLocation = locations.find((location) => location.id === hoveredLocation) ?? locations[0];
+  const [activeLocationId, setActiveLocationId] = useState<string>(locations[1].id);
+  const activeLocation = locations.find((location) => location.id === activeLocationId) ?? locations[0];
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_360px]">
-      <div className="relative overflow-hidden rounded-[32px] border border-primary/15 bg-card/80 p-4 shadow-card backdrop-blur-sm sm:p-6 lg:p-8">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.12),transparent_40%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.1),transparent_35%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)",
-            backgroundSize: "54px 54px",
-          }}
-        />
+    <div className="relative overflow-hidden rounded-[32px] border border-primary/15 bg-card/80 p-5 shadow-card backdrop-blur-sm sm:p-6 lg:p-8">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.12),transparent_34%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.10),transparent_32%)]" />
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)",
+          backgroundSize: "52px 52px",
+        }}
+      />
 
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+      <div className="relative">
+        <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+          <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <Globe className="h-3.5 w-3.5" />
-              Project footprint
+              География проектов
             </p>
             <h3 className="mt-4 font-display text-2xl font-bold text-foreground sm:text-3xl">Международные проекты с локальным контекстом</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Подстраиваем формат работ под отрасль, среду и требования заказчика: от банковских систем и внутренних сетей до мобильных приложений и подготовки к соответствию стандартам.
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Формат работ адаптируем под отрасль, среду и требования заказчика: от банковских систем и внутренних сетей до mobile/API-платформ и подготовки к соответствию стандартам.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:min-w-[220px]">
+
+          <div className="grid gap-3 sm:grid-cols-3 xl:min-w-[430px]">
             {[
               { label: "Регионы", value: "3" },
               { label: "Ключевые форматы", value: "Web / API / Mobile" },
+              { label: "Подход", value: "Risk-based delivery" },
             ].map((item) => (
               <div key={item.label} className="rounded-2xl border border-border/50 bg-background/70 p-4 text-center">
                 <div className="font-display text-lg font-bold text-foreground">{item.value}</div>
@@ -96,83 +120,107 @@ const InteractiveGlobe = () => {
           </div>
         </div>
 
-        <div className="relative mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="overflow-hidden rounded-[28px] border border-border/50 bg-slate-950/70 p-3 shadow-2xl shadow-primary/5">
-            <svg viewBox="0 0 980 520" className="h-auto w-full">
-              <defs>
-                <linearGradient id="ocean" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#07111f" />
-                  <stop offset="100%" stopColor="#0c1c2f" />
-                </linearGradient>
-                <linearGradient id="land" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(51, 211, 202, 0.30)" />
-                  <stop offset="100%" stopColor="rgba(51, 211, 202, 0.10)" />
-                </linearGradient>
-                <filter id="marker-glow" x="-150%" y="-150%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="7" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
+        <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_320px]">
+          <div className="space-y-4">
+            <div className="overflow-hidden rounded-[28px] border border-border/50 bg-slate-950/85 shadow-2xl shadow-primary/5">
+              <div className="aspect-[16/10] w-full sm:aspect-[16/9]">
+                <svg viewBox="0 0 1000 520" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#081120" />
+                      <stop offset="100%" stopColor="#0b1a2d" />
+                    </linearGradient>
+                    <linearGradient id="land" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="rgba(73, 214, 205, 0.32)" />
+                      <stop offset="100%" stopColor="rgba(73, 214, 205, 0.12)" />
+                    </linearGradient>
+                    <filter id="marker-glow" x="-180%" y="-180%" width="360%" height="360%">
+                      <feGaussianBlur stdDeviation="8" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
 
-              <rect width="980" height="520" rx="24" fill="url(#ocean)" />
+                  <rect width="1000" height="520" fill="url(#ocean)" />
 
-              <g stroke="rgba(81, 193, 255, 0.12)" strokeWidth="1">
-                {[70, 140, 210, 280, 350, 420].map((y) => (
-                  <line key={`h-${y}`} x1="0" y1={y} x2="980" y2={y} />
-                ))}
-                {[98, 196, 294, 392, 490, 588, 686, 784, 882].map((x) => (
-                  <line key={`v-${x}`} x1={x} y1="0" x2={x} y2="520" />
-                ))}
-              </g>
-
-              <g fill="url(#land)" stroke="rgba(111, 255, 243, 0.20)" strokeWidth="1.5">
-                {contours.map((path) => (
-                  <path key={path} d={path} />
-                ))}
-              </g>
-
-              <g stroke="rgba(95, 239, 220, 0.22)" strokeWidth="1.4" strokeDasharray="7 7">
-                <path d={`M ${locations[1].x} ${locations[1].y} C 340 120, 460 120, ${locations[0].x} ${locations[0].y}`} />
-                <path d={`M ${locations[2].x} ${locations[2].y} C 600 180, 575 170, ${locations[0].x} ${locations[0].y}`} />
-              </g>
-
-              {locations.map((location) => {
-                const isActive = location.id === hoveredLocation;
-                return (
-                  <g
-                    key={location.id}
-                    onMouseEnter={() => setHoveredLocation(location.id)}
-                    onMouseLeave={() => setHoveredLocation(location.id)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    <circle cx={location.x} cy={location.y} r={isActive ? 26 : 19} fill="none" stroke="rgba(80, 255, 230, 0.45)" strokeWidth="2">
-                      <animate attributeName="r" values={isActive ? "20;28;20" : "15;21;15"} dur="2.4s" repeatCount="indefinite" />
-                      <animate attributeName="opacity" values={isActive ? "0.7;0.15;0.7" : "0.45;0.1;0.45"} dur="2.4s" repeatCount="indefinite" />
-                    </circle>
-                    <circle cx={location.x} cy={location.y} r={isActive ? 10 : 8} fill="#41f5df" filter="url(#marker-glow)" />
-                    <circle cx={location.x} cy={location.y} r={isActive ? 5 : 4} fill="#ffffff" />
-                    <g transform={`translate(${location.x + 16} ${location.y - 14})`}>
-                      <rect
-                        width="148"
-                        height="40"
-                        rx="12"
-                        fill={isActive ? "rgba(10, 20, 34, 0.95)" : "rgba(10, 20, 34, 0.82)"}
-                        stroke={isActive ? "rgba(80, 255, 230, 0.55)" : "rgba(80, 255, 230, 0.18)"}
-                      />
-                      <text x="12" y="17" fill="#d7fef8" fontSize="11" fontWeight="700">
-                        {location.country}
-                      </text>
-                      <text x="12" y="30" fill="rgba(215,254,248,0.68)" fontSize="10">
-                        {location.region}
-                      </text>
-                    </g>
+                  <g stroke="rgba(92, 205, 255, 0.09)" strokeWidth="1">
+                    {[65, 130, 195, 260, 325, 390, 455].map((y) => (
+                      <line key={`h-${y}`} x1="0" y1={y} x2="1000" y2={y} />
+                    ))}
+                    {[90, 180, 270, 360, 450, 540, 630, 720, 810, 900].map((x) => (
+                      <line key={`v-${x}`} x1={x} y1="0" x2={x} y2="520" />
+                    ))}
                   </g>
+
+                  <g fill="url(#land)" stroke="rgba(111, 255, 243, 0.18)" strokeWidth="1.4">
+                    {worldContours.map((path) => (
+                      <path key={path} d={path} />
+                    ))}
+                  </g>
+
+                  <g stroke="rgba(95, 239, 220, 0.26)" strokeWidth="1.5" strokeDasharray="7 8" fill="none">
+                    <path d={`M ${locations[0].x} ${locations[0].y} C 360 125, 460 128, ${locations[1].x} ${locations[1].y}`} />
+                    <path d={`M ${locations[1].x} ${locations[1].y} C 575 176, 590 188, ${locations[2].x} ${locations[2].y}`} />
+                  </g>
+
+                  {locations.map((location) => {
+                    const isActive = location.id === activeLocationId;
+                    const labelWidth = 164;
+                    const labelX = location.labelAlign === "right" ? location.x - (labelWidth + 18) : location.x + 18;
+                    const labelY = location.y - 16;
+
+                    return (
+                      <g
+                        key={location.id}
+                        onMouseEnter={() => setActiveLocationId(location.id)}
+                        onClick={() => setActiveLocationId(location.id)}
+                        style={{ cursor: "pointer" }}
+                      >
+                        <circle cx={location.x} cy={location.y} r={isActive ? 26 : 20} fill="none" stroke="rgba(80, 255, 230, 0.42)" strokeWidth="2">
+                          <animate attributeName="r" values={isActive ? "18;27;18" : "14;20;14"} dur="2.6s" repeatCount="indefinite" />
+                          <animate attributeName="opacity" values={isActive ? "0.7;0.14;0.7" : "0.45;0.08;0.45"} dur="2.6s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx={location.x} cy={location.y} r={isActive ? 9 : 7} fill="#41f5df" filter="url(#marker-glow)" />
+                        <circle cx={location.x} cy={location.y} r={isActive ? 4.5 : 3.5} fill="#ffffff" />
+                        <g transform={`translate(${labelX} ${labelY})`}>
+                          <rect
+                            width={labelWidth}
+                            height="42"
+                            rx="12"
+                            fill={isActive ? "rgba(8, 18, 32, 0.95)" : "rgba(8, 18, 32, 0.84)"}
+                            stroke={isActive ? "rgba(80, 255, 230, 0.5)" : "rgba(80, 255, 230, 0.16)"}
+                          />
+                          <text x="12" y="17" fill="#d7fef8" fontSize="11" fontWeight="700">
+                            {location.country}
+                          </text>
+                          <text x="12" y="31" fill="rgba(215,254,248,0.68)" fontSize="10">
+                            {location.region}
+                          </text>
+                        </g>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {regionHighlights.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div key={item.title} className="rounded-[24px] border border-border/50 bg-card/70 p-5">
+                    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h4 className="font-display text-base font-semibold text-foreground">{item.title}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
                 );
               })}
-            </svg>
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -188,20 +236,29 @@ const InteractiveGlobe = () => {
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{activeLocation.project}</p>
                   <p className="mt-3 text-sm leading-relaxed text-foreground/85">{activeLocation.summary}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {activeLocation.formats.map((format) => (
+                      <span key={format} className="rounded-full border border-border/50 bg-card/70 px-3 py-1 text-xs text-muted-foreground">
+                        {format}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="grid gap-4">
               {locations.map((location) => {
-                const isActive = location.id === hoveredLocation;
+                const isActive = location.id === activeLocationId;
+
                 return (
                   <button
                     key={location.id}
                     type="button"
-                    onMouseEnter={() => setHoveredLocation(location.id)}
-                    onFocus={() => setHoveredLocation(location.id)}
-                    className={`rounded-3xl border p-5 text-left transition-all duration-300 ${
+                    onMouseEnter={() => setActiveLocationId(location.id)}
+                    onFocus={() => setActiveLocationId(location.id)}
+                    onClick={() => setActiveLocationId(location.id)}
+                    className={`rounded-[24px] border p-5 text-left transition-all duration-300 ${
                       isActive
                         ? "border-primary/35 bg-primary/10 shadow-lg shadow-primary/10"
                         : "border-border/50 bg-card/70 hover:border-primary/20 hover:bg-background/70"
@@ -219,32 +276,6 @@ const InteractiveGlobe = () => {
                       <ArrowUpRight className={`h-4 w-4 shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
                     </div>
                   </button>
-                );
-              })}
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
-              {[
-                {
-                  icon: Radar,
-                  title: "Фокус на реальном риске",
-                  text: "Работаем не только по чек-листу, а по сценариям эксплуатации, ролям и критичным маршрутам в продукте.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Адаптация под среду",
-                  text: "Учитываем ограничения production, требования регуляторов и формат взаимодействия с внутренними командами заказчика.",
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="rounded-3xl border border-border/50 bg-card/70 p-5">
-                    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h4 className="font-display text-base font-semibold text-foreground">{item.title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                  </div>
                 );
               })}
             </div>

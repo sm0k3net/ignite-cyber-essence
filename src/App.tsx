@@ -21,6 +21,7 @@ import Audit from "./pages/Audit";
 import VulnerabilityScan from "./pages/VulnerabilityScan";
 import SocialEngineering from "./pages/SocialEngineering";
 import About from "./pages/About";
+import Partnership from "./pages/Partnership";
 import Articles from "./pages/Articles";
 import ArticleDetail from "./pages/ArticleDetail";
 import Portfolio from "./pages/Portfolio";
@@ -65,6 +66,7 @@ const App = () => {
           <Route path="/vulnerability-scan" element={<VulnerabilityScan />} />
           <Route path="/social-engineering" element={<SocialEngineering />} />
           <Route path="/about" element={<About />} />
+          <Route path="/partnership" element={<Partnership />} />
           <Route path="/articles" element={<Articles />} />
           <Route path="/articles/:slug" element={<ArticleDetail />} />
           <Route path="/portfolio" element={<Portfolio />} />
