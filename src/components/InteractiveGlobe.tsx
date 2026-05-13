@@ -73,7 +73,7 @@ const LOCATIONS: Array<{ id: number } & LocationDetail> = [
 const PULSE_DELAYS: Record<number, string> = { 112: "0s", 840: "0.8s", 634: "1.6s" };
 
 // Zoom scale used when flying to each country
-const FLY_SCALES: Record<number, number> = { 840: 3, 112: 7, 634: 9 };
+const FLY_SCALES: Record<number, number> = { 840: 2.8, 112: 4, 634: 5 };
 
 const regionHighlights = [
   {
@@ -281,10 +281,24 @@ const InteractiveGlobe = () => {
         svg.transition().duration(900).ease(d3.easeCubicInOut).call(zoomBehavior.transform, t);
       };
 
-      // Initial state
+      // Initial state — fit all 3 highlighted countries without showing the full-world oval
       updateHighlightRef.current(112);
-      setTimeout(() => flyToRef.current?.(112), 350);
       if (!destroyed) setMapReady(true);
+
+      const pts = Object.values(centroids) as [number, number][];
+      if (pts.length >= 1) {
+        const xs = pts.map((p) => p[0]);
+        const ys = pts.map((p) => p[1]);
+        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+        const spanX = Math.max(...xs) - Math.min(...xs);
+        const spanY = Math.max(...ys) - Math.min(...ys);
+        // Fit to the bounding box with padding, but clamp so we never show the oval
+        const fitScale = Math.min(W / (spanX * 2.4), H / (spanY * 2.4));
+        const scale = Math.min(Math.max(fitScale, 1.2), 2.5);
+        const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(scale).translate(-cx, -cy);
+        setTimeout(() => svg.transition().duration(700).ease(d3.easeCubicInOut).call(zoomBehavior.transform, t), 300);
+      }
     };
 
     init();
