@@ -84,9 +84,9 @@ const About = () => {
       />
 
       {/* Company Info */}
-      <section className="py-24 bg-gradient-to-b from-background to-card/30">
+      <section className="bg-gradient-to-b from-background to-card/30 py-16 sm:py-20 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <ScrollReveal>
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
@@ -106,7 +106,7 @@ const About = () => {
                 </div>
               </div>
             </ScrollReveal>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {values.map((value, index) => (
                 <ScrollReveal key={index} delay={index * 0.1}>
                   <div className="p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
@@ -122,7 +122,7 @@ const About = () => {
       </section>
 
       {/* Timeline */}
-      <section className="py-24 bg-card/50 overflow-hidden">
+      <section className="bg-card/50 overflow-hidden py-16 sm:py-20 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
@@ -193,7 +193,7 @@ const About = () => {
       </section>
 
       {/* Key Projects Highlight */}
-      <section className="py-24 bg-gradient-to-b from-background to-card/30">
+      <section className="bg-gradient-to-b from-background to-card/30 py-16 sm:py-20 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
@@ -203,8 +203,8 @@ const About = () => {
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">Международный опыт</h2>
               <p className="text-muted-foreground max-w-3xl mx-auto">
-                Работаем с проектами в Беларуси, США и на Ближнем Востоке. Для каждого engagement учитываем отраслевой контекст,
-                ограничения production-среды и требования внутренних команд заказчика.
+                Работаем с проектами в Беларуси, США и на Ближнем Востоке. Для каждого проекта учитываем отраслевой контекст,
+                ограничения промышленной среды и требования внутренних команд заказчика.
               </p>
             </div>
           </ScrollReveal>
@@ -216,9 +216,9 @@ const About = () => {
       </section>
 
       {/* Team Expertise */}
-      <section className="py-24 bg-card/50">
+      <section className="bg-card/50 py-16 sm:py-20 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid gap-8 md:grid-cols-3">
             {[
               { icon: <GraduationCap className="h-8 w-8" />, title: "Международные сертификаты", desc: "CEH, OSCP, ICSI и другие признанные сертификации в области кибербезопасности." },
               { icon: <Globe className="h-8 w-8" />, title: "Глобальный охват", desc: "Опыт работы с клиентами из США, Катара, Беларуси и других стран." },
