@@ -16,6 +16,8 @@ interface GlobeLocation {
   countryPath: string;
 }
 
+// Equirectangular 1000×520 projection
+// x = (lon + 180) / 360 * 1000   y = (90 - lat) / 180 * 520
 const locations: GlobeLocation[] = [
   {
     id: "usa",
@@ -26,12 +28,13 @@ const locations: GlobeLocation[] = [
       "Работа с документацией, контрольными мерами и техническими рисками перед аудитом и трансформацией внутренних процессов безопасности.",
     formats: ["Подготовка к аудиту", "Контрольные меры", "Зрелость процессов"],
     icon: <FileCheck className="h-4 w-4" />,
+    // Kansas: lon=-98, lat=38 → x=228, y=151
     markerX: 228,
-    markerY: 179,
-    labelX: 150,
-    labelY: 118,
-    countryPath:
-      "M178 146 L191 142 L205 145 L216 141 L227 144 L239 149 L248 157 L260 159 L269 170 L265 180 L254 183 L247 191 L235 196 L222 193 L211 198 L201 195 L194 187 L185 183 L177 173 L170 165 L173 155 Z",
+    markerY: 151,
+    labelX: 115,
+    labelY: 96,
+    // Simplified USA outline (NW→N border→E coast→Florida→Gulf→SW border→Pacific coast)
+    countryPath: "M156,121 L267,119 L289,159 L278,188 L265,173 L231,185 L206,168 L175,168 Z",
   },
   {
     id: "belarus",
@@ -42,11 +45,13 @@ const locations: GlobeLocation[] = [
       "Пентест веб-приложений, внутренней инфраструктуры, Active Directory и сценарии социальной инженерии с учётом ограничений промышленной среды.",
     formats: ["Веб", "Внутренняя сеть", "Социальная инженерия"],
     icon: <Building2 className="h-4 w-4" />,
-    markerX: 544,
-    markerY: 159,
-    labelX: 575,
-    labelY: 108,
-    countryPath: "M538 152 L545 150 L552 153 L554 160 L548 165 L541 164 L536 159 Z",
+    // Minsk: lon=27.5, lat=53.9 → x=576, y=104
+    markerX: 576,
+    markerY: 104,
+    labelX: 455,
+    labelY: 58,
+    // Belarus: lon 23–33, lat 51–56 → x=564–591, y=98–113
+    countryPath: "M562,97 L593,97 L593,114 L562,114 Z",
   },
   {
     id: "qatar",
@@ -57,23 +62,30 @@ const locations: GlobeLocation[] = [
       "Проверка мобильных клиентов, backend-логики, сценариев аутентификации и устойчивости интеграций для чувствительных цифровых сервисов.",
     formats: ["Мобильные приложения", "API", "Сценарии аутентификации"],
     icon: <Flag className="h-4 w-4" />,
-    markerX: 605,
-    markerY: 228,
-    labelX: 634,
-    labelY: 190,
-    countryPath: "M602 224 L607 223 L610 228 L609 236 L605 241 L600 236 L600 228 Z",
+    // Doha: lon=51.5, lat=25.3 → x=643, y=187
+    markerX: 643,
+    markerY: 187,
+    labelX: 655,
+    labelY: 153,
+    // Qatar (enlarged for visibility): lon 50–52, lat 24–27
+    countryPath: "M638,181 L648,181 L648,193 L638,193 Z",
   },
 ];
 
-const continentContours = [
-  "M117 144c18-29 54-53 101-67 58-17 112-17 149-6 31 10 57 29 73 54 9 15 11 34 2 50-11 20-34 29-64 35-22 4-42 10-59 24-14 11-22 28-39 36-26 13-58 11-88 0-38-13-71-38-89-74-10-20-15-37-13-52 1-1 1-1 1 0z",
-  "M258 251c20-10 42-9 59 2 18 12 31 35 41 63 13 39 17 80 10 121-5 31-17 58-34 81-15 19-34 26-53 21-19-5-34-22-43-45-11-27-12-63-7-103 5-38 13-74 27-105z",
-  "M420 113c14-15 34-24 57-27 25-3 48 4 62 18 12 11 15 25 11 38-4 15-18 24-40 29-26 5-47 13-57 27-11 15-11 33-18 48-8 20-26 29-52 29-23 0-41-7-51-21-10-13-10-31-1-52 12-28 37-46 89-89z",
-  "M476 232c27-21 59-29 94-25 33 4 60 19 79 42 21 25 31 56 31 94 0 42-12 79-36 111-24 31-57 48-93 48-40 0-74-16-97-44-24-30-36-70-34-115 1-47 18-84 56-111z",
-  "M528 116c32-29 74-49 128-58 62-11 129-6 185 14 44 16 74 40 89 73 13 28 10 55-10 79-22 28-58 43-106 46-54 4-103 9-138 27-31 16-47 42-74 55-23 11-56 13-85 5-29-8-53-25-68-49-17-29-22-63-14-99 9-40 32-70 93-93z",
-  "M686 332c17-13 39-22 64-24 31-3 60 5 79 23 18 18 25 42 22 67-3 24-16 46-38 61-25 17-56 24-87 18-28-5-49-20-60-43-11-23-10-48 0-70 4-9 11-22 20-32z",
-  "M814 382c20-10 43-12 63-5 19 7 31 21 35 40 3 16-1 31-14 43-14 14-33 22-56 24-24 2-44-3-58-16-13-11-19-27-16-44 3-20 18-34 46-42z",
-  "M211 95c13-11 31-18 48-18 17 0 29 6 34 16 6 11 2 24-11 35-14 11-31 17-46 15-16-1-28-8-31-19-3-10 0-20 6-29z",
+// Simplified geographically positioned continent outlines (equirectangular 1000×520)
+const continentPaths = [
+  // North America (including Central America to Panama)
+  "M36,75 L70,55 L111,58 L139,63 L194,41 L264,35 L303,55 L347,92 L353,124 L325,134 L267,140 L289,159 L278,188 L265,173 L231,185 L211,206 L250,217 L269,234 L264,234 L250,222 L208,206 L175,168 L156,125 L97,92 L70,97 Z",
+  // South America
+  "M294,228 L331,228 L342,240 L361,249 L403,275 L403,289 L381,317 L367,340 L353,358 L339,361 L311,424 L292,404 L303,346 L278,283 L278,266 L286,258 Z",
+  // Eurasia (Europe + Asia as one landmass, including Arabian Peninsula + India)
+  "M475,154 L475,134 L486,122 L486,92 L514,93 L539,55 L667,55 L736,46 L861,49 L972,69 L953,113 L897,127 L858,159 L806,203 L789,258 L744,235 L714,240 L689,198 L647,198 L628,225 L594,172 L572,151 L561,157 L539,154 L519,134 L483,157 Z",
+  // Africa
+  "M453,157 L525,154 L569,169 L594,172 L619,225 L644,225 L617,258 L611,289 L597,347 L592,369 L550,369 L533,318 L506,249 L453,219 Z",
+  // Australia
+  "M817,323 L858,289 L903,301 L925,346 L919,372 L886,383 L858,374 L817,374 Z",
+  // Greenland
+  "M311,35 L417,17 L450,29 L450,63 L381,87 L358,84 Z",
 ];
 
 const regionHighlights = [
@@ -91,15 +103,250 @@ const regionHighlights = [
 
 const InteractiveGlobe = () => {
   const [activeLocationId, setActiveLocationId] = useState<string>(locations[1].id);
-  const activeLocation = locations.find((location) => location.id === activeLocationId) ?? locations[0];
+  const activeLocation = locations.find((loc) => loc.id === activeLocationId) ?? locations[0];
 
   return (
     <div className="relative overflow-hidden rounded-[28px] border border-primary/15 bg-card/90 p-4 shadow-card backdrop-blur-sm sm:rounded-[32px] sm:p-6 lg:p-8">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.08),transparent_32%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.10),transparent_36%)]" />
 
       <div className="relative space-y-6 lg:space-y-8">
+        {/* Header */}
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              <Globe className="h-3.5 w-3.5" />
+              География проектов
+            </p>
+            <h3 className="mt-4 font-display text-2xl font-bold text-foreground sm:text-3xl">
+              Международные проекты с локальным пониманием среды
+            </h3>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Работаем с проектами в разных регионах и адаптируем формат проверки под отраслевой контекст, ограничения инфраструктуры и ожидания внутренних команд заказчика.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 xl:min-w-[420px]">
+            {[
+              { label: "Активные регионы", value: "3" },
+              { label: "Форматы", value: "Веб / API / Mobile" },
+              { label: "Подход", value: "Ориентация на риск" },
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl border border-border/50 bg-background/75 p-3 text-center sm:p-4">
+                <div className="font-display text-base font-bold text-foreground sm:text-lg">{item.value}</div>
+                <div className="mt-1 text-xs text-muted-foreground">{item.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Map + Sidebar */}
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1.08fr)_320px]">
+          {/* Map column */}
+          <div className="space-y-4 sm:space-y-5">
+            {/* SVG Map */}
+            <div className="overflow-hidden rounded-[22px] border border-primary/20 bg-[#060e1e] shadow-[0_12px_48px_rgba(59,130,246,0.12)]">
+              <div className="aspect-[16/10] w-full sm:aspect-[16/9]">
+                <svg
+                  viewBox="0 0 1000 520"
+                  className="h-full w-full"
+                  preserveAspectRatio="xMidYMid meet"
+                  role="img"
+                  aria-label="Карта мира: США, Беларусь и Катар"
+                >
+                  <defs>
+                    <filter id="glow-marker" x="-200%" y="-200%" width="500%" height="500%">
+                      <feGaussianBlur stdDeviation="5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <filter id="glow-country" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <radialGradient id="mapVignette" cx="50%" cy="50%" r="72%">
+                      <stop offset="0%" stopColor="#060e1e" stopOpacity="0" />
+                      <stop offset="100%" stopColor="#020810" stopOpacity="0.55" />
+                    </radialGradient>
+                  </defs>
+
+                  {/* Ocean background */}
+                  <rect width="1000" height="520" fill="#060e1e" />
+
+                  {/* Graticule grid */}
+                  <g stroke="#0d1f3c" strokeWidth="0.7" opacity="1">
+                    {[87, 145, 203, 260, 318, 376, 433].map((y) => (
+                      <line key={`lat-${y}`} x1="0" y1={y} x2="1000" y2={y} />
+                    ))}
+                    {[100, 200, 300, 400, 500, 600, 700, 800, 900].map((x) => (
+                      <line key={`lon-${x}`} x1={x} y1="0" x2={x} y2="520" />
+                    ))}
+                  </g>
+                  {/* Equator */}
+                  <line x1="0" y1="260" x2="1000" y2="260" stroke="#112848" strokeWidth="1" opacity="0.8" />
+
+                  {/* Continent fills — properly positioned */}
+                  <g fill="#0d2348" stroke="#1a3a6e" strokeWidth="1.2" strokeLinejoin="round">
+                    {continentPaths.map((d, i) => (
+                      <path key={i} d={d} />
+                    ))}
+                  </g>
+
+                  {/* Country highlights */}
+                  {locations.map((loc) => {
+                    const isActive = loc.id === activeLocationId;
+                    return (
+                      <path
+                        key={`country-${loc.id}`}
+                        d={loc.countryPath}
+                        fill={isActive ? "#2563eb" : "#1d4a9e"}
+                        stroke={isActive ? "#60a5fa" : "#3b71d0"}
+                        strokeWidth={isActive ? 1.5 : 1}
+                        opacity={isActive ? 1 : 0.75}
+                        filter={isActive ? "url(#glow-country)" : undefined}
+                      />
+                    );
+                  })}
+
+                  {/* Connection arcs */}
+                  <g stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="6 8" fill="none" opacity="0.35">
+                    <path d={`M ${locations[0].markerX} ${locations[0].markerY} C 370,75 480,68 ${locations[1].markerX} ${locations[1].markerY}`} />
+                    <path d={`M ${locations[1].markerX} ${locations[1].markerY} C 606,78 626,118 ${locations[2].markerX} ${locations[2].markerY}`} />
+                  </g>
+
+                  {/* Location markers */}
+                  {locations.map((loc) => {
+                    const isActive = loc.id === activeLocationId;
+                    return (
+                      <g
+                        key={`marker-${loc.id}`}
+                        onMouseEnter={() => setActiveLocationId(loc.id)}
+                        onClick={() => setActiveLocationId(loc.id)}
+                        style={{ cursor: "pointer" }}
+                      >
+                        <circle
+                          cx={loc.markerX}
+                          cy={loc.markerY}
+                          r={isActive ? 18 : 13}
+                          fill="none"
+                          stroke={isActive ? "#60a5fa" : "#3b82f6"}
+                          strokeWidth="1.5"
+                          opacity={isActive ? 0.6 : 0.28}
+                        >
+                          <animate attributeName="r" values={isActive ? "12;20;12" : "9;14;9"} dur="2.6s" repeatCount="indefinite" />
+                          <animate attributeName="opacity" values={isActive ? "0.7;0.1;0.7" : "0.35;0.04;0.35"} dur="2.6s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx={loc.markerX} cy={loc.markerY} r={isActive ? 7 : 5} fill={isActive ? "#3b82f6" : "#1d4ed8"} filter="url(#glow-marker)" />
+                        <circle cx={loc.markerX} cy={loc.markerY} r="2.5" fill="#ffffff" />
+                      </g>
+                    );
+                  })}
+
+                  {/* Active location tooltip */}
+                  <g transform={`translate(${activeLocation.labelX} ${activeLocation.labelY})`}>
+                    <rect width="174" height="50" rx="10" fill="#0d1f38" stroke="#2563eb" strokeWidth="1.2" opacity="0.96" />
+                    <text x="13" y="20" fill="#f1f5f9" fontSize="12" fontWeight="700" fontFamily="sans-serif">
+                      {activeLocation.country}
+                    </text>
+                    <text x="13" y="36" fill="#64748b" fontSize="10" fontFamily="sans-serif">
+                      {activeLocation.region}
+                    </text>
+                  </g>
+
+                  {/* Vignette */}
+                  <rect width="1000" height="520" fill="url(#mapVignette)" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Highlight feature cards */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {regionHighlights.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="rounded-[24px] border border-border/50 bg-card/70 p-5">
+                    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h4 className="font-display text-base font-semibold text-foreground">{item.title}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Location detail sidebar */}
+          <div className="space-y-4">
+            {/* Active detail card */}
+            <div className="rounded-[24px] border border-primary/20 bg-primary/5 p-5">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  {activeLocation.icon}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-display text-base font-semibold text-foreground">{activeLocation.country}</p>
+                    <span className="rounded-full bg-background px-2.5 py-0.5 text-xs font-medium text-primary">{activeLocation.region}</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/90">{activeLocation.project}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{activeLocation.summary}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {activeLocation.formats.map((fmt) => (
+                      <span key={fmt} className="rounded-full border border-border/50 bg-background/80 px-2.5 py-0.5 text-xs text-muted-foreground">
+                        {fmt}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Location list */}
+            <div className="grid gap-3">
+              {locations.map((loc) => {
+                const isActive = loc.id === activeLocationId;
+                return (
+                  <button
+                    key={loc.id}
+                    type="button"
+                    onMouseEnter={() => setActiveLocationId(loc.id)}
+                    onFocus={() => setActiveLocationId(loc.id)}
+                    onClick={() => setActiveLocationId(loc.id)}
+                    className={`rounded-[20px] border p-4 text-left transition-all duration-300 ${
+                      isActive
+                        ? "border-primary/35 bg-primary/10 shadow-lg shadow-primary/10"
+                        : "border-border/50 bg-card/70 hover:border-primary/20 hover:bg-background/70"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                          <MapPin className="h-3 w-3 text-primary" />
+                          {loc.region}
+                        </div>
+                        <h4 className="mt-1.5 font-display text-base font-semibold text-foreground">{loc.country}</h4>
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{loc.project}</p>
+                      </div>
+                      <ArrowUpRight className={`mt-0.5 h-4 w-4 shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default InteractiveGlobe;
+
             <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <Globe className="h-3.5 w-3.5" />
               География проектов
