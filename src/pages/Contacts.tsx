@@ -9,6 +9,8 @@ import YandexMap from "@/components/YandexMap";
 import contactsBg from "@/assets/contacts-bg.jpg";
 
 const contactInfo = [
+  { icon: <Phone className="h-6 w-6" />, title: "Менеджер по кибербезопасности — Надежда", value: "+375 (29) 374-07-98", href: "tel:+375293740798" },
+  { icon: <Mail className="h-6 w-6" />, title: "Email — Надежда", value: "nadzeya@exploit.by", href: "mailto:nadzeya@exploit.by" },
   { icon: <Mail className="h-6 w-6" />, title: "Email", value: "info@exploit.by", href: "mailto:info@exploit.by" },
   { icon: <Phone className="h-6 w-6" />, title: "Телефон", value: "+375 25 909 05 53", href: "tel:+375259090553" },
   { icon: <Phone className="h-6 w-6" />, title: "Телефон", value: "+375 25 909 05 57", href: "tel:+375259090557" },
